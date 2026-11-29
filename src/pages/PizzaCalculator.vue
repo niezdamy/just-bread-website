@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
@@ -70,6 +70,26 @@ const portions = ref(4);
 const doughBallWeight = ref(250);
 const hydration = ref(65);
 const yeastType = ref<"fresh" | "dry">("fresh");
+const tooltipHovered = ref(false);
+const tooltipFocused = ref(false);
+const tooltipDismissed = ref(false);
+const tooltipVisible = computed(() => (tooltipHovered.value || tooltipFocused.value) && !tooltipDismissed.value);
+
+function resetTooltipDismissal() {
+  if (!tooltipHovered.value && !tooltipFocused.value) {
+    tooltipDismissed.value = false;
+  }
+}
+
+function dismissTooltip(event: KeyboardEvent) {
+  if (event.key === "Escape" && tooltipVisible.value) {
+    tooltipDismissed.value = true;
+  }
+}
+
+onMounted(() => document.addEventListener("keydown", dismissTooltip));
+onUnmounted(() => document.removeEventListener("keydown", dismissTooltip));
+
 type PizzaType = "neapolitan" | "classic" | "roman";
 const pizzaType = ref<PizzaType>("neapolitan");
 const pizzaProfiles: Record<PizzaType, { hydration: number; saltPercentage: number; oilPercentage: number }> = {
@@ -127,18 +147,25 @@ function resetCalculator() {
               <option value="classic">{{ t("classic") }}</option>
               <option value="roman">{{ t("roman") }}</option>
             </select>
-            <span class="group relative inline-flex">
+            <span
+              class="relative inline-flex"
+              @mouseenter="tooltipHovered = true"
+              @mouseleave="tooltipHovered = false; resetTooltipDismissal()"
+            >
               <button
                 type="button"
                 class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-500 font-semibold"
                 :aria-label="t('pizza_type_info')"
                 aria-describedby="pizza-type-tooltip"
+                @focus="tooltipFocused = true"
+                @blur="tooltipFocused = false; resetTooltipDismissal()"
               >i</button>
               <span
+                v-show="tooltipVisible"
                 id="pizza-type-tooltip"
                 role="tooltip"
-                class="absolute right-0 top-full z-10 mt-2 hidden w-64 border border-gray-300 bg-white p-3 text-sm shadow-lg group-hover:block group-focus-within:block"
-              >{{ t(`pizza_type_${pizzaType}_tooltip`) }}</span>
+                class="absolute right-0 top-full z-10 w-64 pt-2"
+              ><span class="block border border-gray-300 bg-white p-3 text-sm shadow-lg">{{ t(`pizza_type_${pizzaType}_tooltip`) }}</span></span>
             </span>
           </div>
         </div>
