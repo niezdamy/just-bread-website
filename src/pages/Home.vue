@@ -54,26 +54,6 @@ useHead({
       <img class="object-scale-down max-h-96 my-8 sm:max-h-full" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
     </div>
 
-    <section class="mx-6 my-12 rounded-3xl bg-gray p-6 sm:mx-12 sm:p-10 lg:mx-20" aria-labelledby="home-tools-heading">
-      <header class="max-w-3xl">
-        <p class="text-sm font-semibold uppercase tracking-widest text-[#80571f]">{{ t('tools_eyebrow') }}</p>
-        <h2 id="home-tools-heading" class="mt-3 text-3xl font-semibold">{{ t('tools_title') }}</h2>
-        <p class="mt-3 text-lg">{{ t('tools_intro') }}</p>
-      </header>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <RouterLink to="/recipes" class="flex flex-col border border-gray-300 bg-white p-6 transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark">
-          <h3 class="text-xl font-semibold">{{ t('recipes_card_title') }}</h3>
-          <p class="mt-3 flex-1">{{ t('recipes_card_text') }}</p>
-          <span class="mt-6 font-semibold underline">{{ t('recipes_card_link') }} <span aria-hidden="true">→</span></span>
-        </RouterLink>
-        <RouterLink to="/pizza-calculator" class="flex flex-col border border-gray-300 bg-white p-6 transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark">
-          <h3 class="text-xl font-semibold">{{ t('pizza_card_title') }}</h3>
-          <p class="mt-3 flex-1">{{ t('pizza_card_text') }}</p>
-          <span class="mt-6 font-semibold underline">{{ t('pizza_card_link') }} <span aria-hidden="true">→</span></span>
-        </RouterLink>
-      </div>
-    </section>
-
     <img class="object-scale-down" src="../assets/home_2.png" :alt="t('sourdough_bread_alt')" width="1360" height="440" loading="lazy" />
 
     <div class="flex flex-col w-full justify-center sm:flex-row">
@@ -180,6 +160,64 @@ useHead({
       <img class="mr-2" src="../assets/home_9.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
       <img class="mr-2" src="../assets/home_10.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
     </div>
+
+    <section class="relative mx-6 my-12 overflow-hidden sm:mx-12 lg:mx-20" aria-labelledby="home-tools-heading">
+      <div class="relative rounded-3xl bg-gold p-8 sm:p-10 lg:p-12">
+        <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold/20 blur-3xl opacity-50"></div>
+        <div class="absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-gold/10 blur-2xl opacity-40"></div>
+
+        <div class="relative z-10">
+          <header class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-widest text-gray_dark opacity-80">{{ t('tools_eyebrow') }}</p>
+            <h2 id="home-tools-heading" class="mt-3 text-4xl font-bold text-gray_dark lg:text-5xl">{{ t('tools_title') }}</h2>
+            <p class="mt-4 text-lg leading-relaxed text-gray_dark/90">{{ t('tools_intro') }}</p>
+          </header>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-8">
+            <RouterLink 
+              to="/recipes" 
+              class="group lg:col-span-2 flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+            >
+              <div class="flex h-full flex-col p-8 sm:p-10">
+                <div class="flex items-start justify-between">
+                  <div class="flex-1">
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gold">📖 Przepisy</span>
+                    <h3 class="mt-4 text-3xl font-bold text-gray_dark sm:text-4xl">{{ t('recipes_card_title') }}</h3>
+                    <p class="mt-4 flex-1 text-lg text-gray_dark/80">{{ t('recipes_card_text') }}</p>
+                  </div>
+                  <div class="ml-6 hidden flex-shrink-0 text-6xl sm:block opacity-20 group-hover:opacity-30 transition-opacity">📖</div>
+                </div>
+                <span class="mt-8 inline-flex items-center font-semibold text-gold group-hover:gap-2 transition-all gap-1">
+                  {{ t('recipes_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </RouterLink>
+
+            <RouterLink 
+              to="/pizza-calculator" 
+              class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+            >
+              <div class="relative flex h-full flex-col p-8 sm:p-10">
+                <div class="absolute -right-16 -top-16 text-7xl opacity-5 group-hover:opacity-10 transition-opacity">🍕</div>
+                <div class="flex items-start justify-between">
+                  <div class="flex-1">
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gold">🍕 Kalkulator</span>
+                    <h3 class="mt-4 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
+                    <p class="mt-4 flex-1 text-base text-gray_dark/80">{{ t('pizza_card_text') }}</p>
+                  </div>
+                  <div class="ml-6 hidden flex-shrink-0 text-6xl sm:block opacity-20 group-hover:opacity-30 transition-opacity">🍕</div>
+                </div>
+                <span class="mt-6 inline-flex items-center font-semibold text-gold group-hover:gap-2 transition-all gap-1">
+                  {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </RouterLink>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <navigation-bar></navigation-bar>
 
