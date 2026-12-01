@@ -190,20 +190,20 @@ useHead({
 
         <div class="relative z-10">
           <header class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-widest text-gray_dark opacity-80">{{ t('tools_eyebrow') }}</p>
-            <h2 id="home-tools-heading" class="mt-3 text-4xl font-bold text-gray_dark lg:text-5xl">{{ t('tools_title') }}</h2>
-            <p class="mt-4 text-lg leading-relaxed text-gray_dark">{{ t('tools_intro') }}</p>
+            <p class="text-sm font-semibold uppercase tracking-widest text-[#2B2118]">{{ t('tools_eyebrow') }}</p>
+            <h2 id="home-tools-heading" class="mt-3 text-4xl font-bold text-[#2B2118] lg:text-5xl">{{ t('tools_title') }}</h2>
+            <p class="mt-4 text-lg leading-relaxed text-[#2B2118]">{{ t('tools_intro') }}</p>
           </header>
 
-          <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <div class="mt-10 grid gap-6 xl:grid-cols-3 xl:gap-8">
             <RouterLink 
               to="/recipes" 
-              class="group lg:col-span-2 flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+              class="group xl:col-span-2 flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
                 <div class="flex items-start justify-between">
                   <div class="flex-1">
-                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">📖 Przepisy</span>
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">📖 {{ t('recipes_badge') }}</span>
                     <h3 class="mt-4 text-3xl font-bold text-gray_dark sm:text-4xl">{{ t('recipes_card_title') }}</h3>
                     <p class="mt-4 flex-1 text-lg text-gray_dark">{{ t('recipes_card_text') }}</p>
                   </div>
@@ -224,11 +224,10 @@ useHead({
                 <div class="absolute -right-16 -top-16 text-7xl opacity-5 group-hover:opacity-10 transition-opacity">🍕</div>
                 <div class="flex items-start justify-between">
                   <div class="flex-1">
-                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 Kalkulator</span>
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
                     <h3 class="mt-4 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
                     <p class="mt-4 flex-1 text-base text-gray_dark">{{ t('pizza_card_text') }}</p>
                   </div>
-                  <div class="ml-6 hidden flex-shrink-0 text-6xl sm:block opacity-20 group-hover:opacity-30 transition-opacity">🍕</div>
                 </div>
                 <span class="mt-6 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
@@ -271,6 +270,8 @@ en:
   tools_eyebrow: Recipes and baking tools
   tools_title: Recipes and calculators for home baking
   tools_intro: Browse recipes for homemade bread, rolls, and pizza, or calculate the ingredients for Neapolitan pizza dough.
+  recipes_badge: Recipes
+  calculator_badge: Calculator
   recipes_card_title: Homemade baking recipes
   recipes_card_text: Explore the recipe list and find a tried-and-tested recipe for bread, rolls, or pizza.
   recipes_card_link: Browse all recipes
@@ -336,6 +337,8 @@ pl:
   tools_eyebrow: Przepisy i narzędzia do pieczenia
   tools_title: Przepisy i kalkulatory do domowego pieczenia
   tools_intro: Przejrzyj listę przepisów na domowe pieczywo lub oblicz składniki na ciasto do pizzy neapolitańskiej.
+  recipes_badge: Przepisy
+  calculator_badge: Kalkulator
   recipes_card_title: Przepisy na domowe wypieki
   recipes_card_text: Znajdź sprawdzony przepis na chleb, bułki lub pizzę na liście przepisów Just Bread.
   recipes_card_link: Zobacz listę przepisów

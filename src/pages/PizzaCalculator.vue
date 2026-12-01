@@ -160,7 +160,7 @@ function resetCalculator() {
               >
                 <button
                   type="button"
-                  class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold/80 font-bold text-white hover:shadow-md transition-all duration-300 hover:scale-110"
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold/80 font-bold text-[#2B2118] hover:shadow-md transition-all duration-300 hover:scale-110"
                   :aria-label="t('pizza_type_info')"
                   aria-describedby="pizza-type-tooltip"
                   @focus="tooltipFocused = true"
@@ -184,7 +184,7 @@ function resetCalculator() {
             <label class="group/slider block">
               <div class="flex items-center justify-between">
                 <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("ball_weight") }}</span>
-                <span class="font-bold text-gold">{{ doughBallWeight }} g</span>
+                <span class="font-bold text-[#2B2118]">{{ doughBallWeight }} g</span>
               </div>
               <input v-model.number="doughBallWeight" class="mt-3 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" type="range" min="180" max="320" step="5" />
             </label>
@@ -193,7 +193,7 @@ function resetCalculator() {
           <label class="group/slider block">
             <div class="flex items-center justify-between">
               <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("hydration") }}</span>
-              <span class="font-bold text-gold">{{ hydration }}%</span>
+              <span class="font-bold text-[#2B2118]">{{ hydration }}%</span>
             </div>
             <input v-model.number="hydration" class="mt-3 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" type="range" min="55" max="75" step="1" />
             <span class="mt-3 block text-sm text-gray-600 font-medium">{{ t("hydration_hint") }}</span>
@@ -214,7 +214,7 @@ function resetCalculator() {
           </fieldset>
         </div>
 
-        <button class="relative mt-8 w-full bg-gradient-to-r from-gold to-gold/80 px-6 py-4 font-bold text-white hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300" type="button" @click="resetCalculator">
+        <button class="relative mt-8 w-full bg-gradient-to-r from-gold to-gold/80 px-6 py-4 font-bold text-[#2B2118] hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300" type="button" @click="resetCalculator">
           {{ t("reset") }}
         </button>
       </form>
@@ -223,48 +223,48 @@ function resetCalculator() {
         <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative z-10">
           <div class="flex items-baseline justify-between mb-2">
-            <p class="text-xs font-bold uppercase tracking-widest text-gold">{{ t(pizzaType) }}</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#2B2118]">{{ t(pizzaType) }}</p>
             <span class="text-5xl opacity-20">🍕</span>
           </div>
           <h2 id="recipe-title" class="text-2xl font-bold bg-gradient-to-r from-gray_dark to-gray_dark/70 bg-clip-text text-transparent">{{ t("recipe") }}</h2>
-          <p class="mt-3 text-sm font-medium text-gray_dark/70">{{ t("recipe_for", { count: portions, weight: doughBallWeight }) }}</p>
+          <p class="mt-3 text-sm font-medium text-gray_dark">{{ t("recipe_for", { count: portions, weight: doughBallWeight }) }}</p>
 
           <dl class="mt-8 space-y-3">
             <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
               <div class="flex items-center justify-between">
                 <dt class="font-semibold text-gray_dark">{{ t("flour") }}</dt>
-                <dd class="text-2xl font-bold text-gold">{{ formatWeight(flour) }} g</dd>
+                <dd class="text-2xl font-bold text-[#2B2118]">{{ formatWeight(flour) }} g</dd>
               </div>
             </div>
             <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
               <div class="flex items-center justify-between">
                 <dt class="font-semibold text-gray_dark">{{ t("water") }}</dt>
-                <dd class="text-2xl font-bold text-gold">{{ formatWeight(water) }} g</dd>
+                <dd class="text-2xl font-bold text-[#2B2118]">{{ formatWeight(water) }} g</dd>
               </div>
             </div>
             <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
               <div class="flex items-center justify-between">
                 <dt class="font-semibold text-gray_dark">{{ t("salt") }}</dt>
-                <dd class="text-2xl font-bold text-gold">{{ formatWeight(salt) }} g</dd>
+                <dd class="text-2xl font-bold text-[#2B2118]">{{ formatWeight(salt) }} g</dd>
               </div>
             </div>
             <div v-if="pizzaProfile.oilPercentage > 0" class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
               <div class="flex items-center justify-between">
                 <dt class="font-semibold text-gray_dark">{{ t("olive_oil") }}</dt>
-                <dd class="text-2xl font-bold text-gold">{{ formatWeight(oil) }} g</dd>
+                <dd class="text-2xl font-bold text-[#2B2118]">{{ formatWeight(oil) }} g</dd>
               </div>
             </div>
             <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
               <div class="flex items-center justify-between">
                 <dt class="font-semibold text-gray_dark">{{ t("yeast_amount", { type: t(yeastType === 'fresh' ? 'fresh_yeast' : 'dry_yeast') }) }}</dt>
-                <dd class="text-2xl font-bold text-gold">{{ formatWeight(yeast) }} g</dd>
+                <dd class="text-2xl font-bold text-[#2B2118]">{{ formatWeight(yeast) }} g</dd>
               </div>
             </div>
           </dl>
 
           <aside class="mt-8 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg">
             <h3 class="font-bold text-gray_dark">{{ t("tip_title") }}</h3>
-            <p class="mt-2 text-sm text-gray_dark/80 leading-relaxed">{{ t("tip") }}</p>
+            <p class="mt-2 text-sm text-gray_dark leading-relaxed">{{ t("tip") }}</p>
           </aside>
         </div>
       </section>
@@ -273,13 +273,13 @@ function resetCalculator() {
     <article class="mx-auto max-w-3xl space-y-14 px-6 pb-12 sm:pb-16">
       <section aria-labelledby="how-it-works-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="how-it-works-heading" class="text-2xl font-bold bg-gradient-to-r from-gold to-gold/60 bg-clip-text text-transparent">{{ t("how_it_works_title") }}</h2>
-        <p class="mt-4 text-gray_dark/80 leading-relaxed">{{ t("how_it_works_text") }}</p>
-        <p class="mt-4 text-gray_dark/80 leading-relaxed">{{ t("method_text") }}</p>
+        <p class="mt-4 text-gray_dark leading-relaxed">{{ t("how_it_works_text") }}</p>
+        <p class="mt-4 text-gray_dark leading-relaxed">{{ t("method_text") }}</p>
       </section>
 
       <section aria-labelledby="starting-point-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="starting-point-heading" class="text-2xl font-bold bg-gradient-to-r from-gold to-gold/60 bg-clip-text text-transparent">{{ t("starting_point_title") }}</h2>
-        <p class="mt-4 text-gray_dark/80 leading-relaxed">{{ t("starting_point_text") }}</p>
+        <p class="mt-4 text-gray_dark leading-relaxed">{{ t("starting_point_text") }}</p>
       </section>
 
       <section aria-labelledby="pizza-faq-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
@@ -287,7 +287,7 @@ function resetCalculator() {
         <div class="mt-5 divide-y divide-gold/20">
           <section v-for="item in ['hydration', 'yeast', 'fermentation']" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
             <h3 class="font-semibold text-gray_dark">{{ t(`faq_${item}_question`) }}</h3>
-            <p class="mt-2 text-gray_dark/80 leading-relaxed">{{ t(`faq_${item}_answer`) }}</p>
+            <p class="mt-2 text-gray_dark leading-relaxed">{{ t(`faq_${item}_answer`) }}</p>
           </section>
         </div>
       </section>
@@ -296,8 +296,8 @@ function resetCalculator() {
         <div class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gold/20 blur-2xl" aria-hidden="true"></div>
         <div class="relative z-10">
           <h2 class="text-xl font-bold text-gray_dark">{{ t("hydration_guide_title") }}</h2>
-          <p class="mt-3 text-gray_dark/80 leading-relaxed">{{ t("hydration_guide_text") }}</p>
-          <router-link class="mt-4 inline-block px-4 py-2 bg-gradient-to-r from-gold to-gold/80 text-white font-semibold rounded hover:shadow-md hover:scale-105 transition-all duration-300" to="/hydration-guide">{{ t("hydration_guide_link") }}</router-link>
+          <p class="mt-3 text-gray_dark leading-relaxed">{{ t("hydration_guide_text") }}</p>
+          <router-link class="mt-4 inline-block px-4 py-2 bg-gradient-to-r from-gold to-gold/80 text-[#2B2118] font-semibold rounded hover:shadow-md hover:scale-105 transition-all duration-300" to="/hydration-guide">{{ t("hydration_guide_link") }}</router-link>
         </div>
       </aside>
     </article>

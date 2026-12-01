@@ -130,8 +130,8 @@ useHead({
 
       <section class="group/article">
         <h2 class="text-2xl font-bold text-gray_dark">Najpopularniejsze hydratacje wypieków</h2>
-        <div class="mt-6 overflow-x-auto">
-          <div class="border border-gold/20 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 hover:border-gold/40">
+        <div class="mt-6">
+          <div class="overflow-x-auto border border-gold/20 rounded-lg shadow-lg hover:shadow-xl transition-all duration-500 hover:border-gold/40">
             <table class="w-full border-collapse text-left">
               <thead class="bg-gradient-to-r from-gold/10 to-gold/5 border-b border-gold/20">
                 <tr>
