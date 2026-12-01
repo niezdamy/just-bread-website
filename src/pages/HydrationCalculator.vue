@@ -109,110 +109,152 @@ function resetCalculator() {
 
 <template>
   <main class="min-h-screen bg-whtite_gray text-gray_dark">
-    <header class="bg-gold px-6 py-12 text-center sm:py-16">
-      <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
-      <h1 class="mt-3 text-3xl font-semibold sm:text-4xl">{{ t("title") }}</h1>
-      <p class="mx-auto mt-4 max-w-xl text-lg">{{ t("subtitle") }}</p>
+    <header class="relative overflow-hidden bg-gradient-to-br from-gold to-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
+      <div class="absolute -right-20 top-0 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
+      <div class="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+      <div class="relative z-10">
+        <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
+        <h1 class="mt-4 text-4xl font-bold sm:text-5xl">{{ t("title") }}</h1>
+        <p class="mx-auto mt-5 max-w-xl text-base sm:text-lg">{{ t("subtitle") }}</p>
+      </div>
     </header>
 
     <section class="mx-auto grid max-w-5xl gap-8 px-6 py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:py-16">
-      <form class="min-w-0 border border-gray-300 bg-white p-6 sm:p-8" @submit.prevent>
-        <h2 class="text-2xl font-semibold">{{ t("settings") }}</h2>
+      <form class="group/form relative min-w-0 border border-gold/20 bg-white p-6 shadow-lg sm:p-8 transition-all duration-500 hover:shadow-xl hover:border-gold/40" @submit.prevent>
+        <div class="absolute -top-6 -left-6 h-32 w-32 rounded-full bg-gold/5 blur-2xl group-hover/form:bg-gold/10 transition-all duration-500" aria-hidden="true"></div>
+        <h2 class="relative text-2xl font-bold text-gray_dark">{{ t("settings") }}</h2>
 
-        <fieldset class="mt-7">
-          <legend class="font-semibold">{{ t("bake_type") }}</legend>
-          <div class="mt-3 grid grid-cols-2 gap-3">
-            <label class="cursor-pointer border border-gray-400 p-3 text-center has-[:checked]:border-gray_dark has-[:checked]:bg-gray_dark has-[:checked]:text-white">
-              <input v-model="bakeType" class="sr-only" type="radio" value="sourdough" />
-              {{ t("sourdough") }}
-            </label>
-            <label class="cursor-pointer border border-gray-400 p-3 text-center has-[:checked]:border-gray_dark has-[:checked]:bg-gray_dark has-[:checked]:text-white">
-              <input v-model="bakeType" class="sr-only" type="radio" value="yeast" />
-              {{ t("yeast") }}
-            </label>
-          </div>
-        </fieldset>
+        <div class="mt-7 space-y-6">
+          <fieldset class="group/fieldset">
+            <legend class="font-semibold text-gray_dark text-sm uppercase tracking-wide mb-3">{{ t("bake_type") }}</legend>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gradient-to-br has-[:checked]:from-gold/10 has-[:checked]:to-gold/5 has-[:checked]:shadow-md">
+                <input v-model="bakeType" class="sr-only" type="radio" value="sourdough" />
+                <span class="relative">{{ t("sourdough") }}</span>
+              </label>
+              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gradient-to-br has-[:checked]:from-gold/10 has-[:checked]:to-gold/5 has-[:checked]:shadow-md">
+                <input v-model="bakeType" class="sr-only" type="radio" value="yeast" />
+                <span class="relative">{{ t("yeast") }}</span>
+              </label>
+            </div>
+          </fieldset>
 
-        <label class="mt-7 block">
-          <span class="font-semibold">{{ t("flour") }}</span>
-          <input v-model.number="flour" class="mt-2 block w-full border border-gray-400 bg-white px-3 py-3" data-testid="flour-amount" type="number" min="100" max="5000" step="10" />
-        </label>
-
-        <label class="mt-7 block">
-          <span class="font-semibold">{{ t("hydration") }}</span>
-          <span class="float-right inline-block min-w-[4ch] text-right tabular-nums text-sm">{{ hydration }}%</span>
-          <input v-model.number="hydration" class="mt-4 block w-full accent-gold" type="range" :min="bakeType === 'sourdough' ? 60 : 50" :max="bakeType === 'sourdough' ? 100 : 80" step="1" />
-        </label>
-
-        <template v-if="bakeType === 'sourdough'">
-          <label class="mt-7 block">
-            <span class="font-semibold">{{ t("sourdough_percentage") }}</span>
-            <span class="float-right inline-block min-w-[4ch] text-right tabular-nums text-sm">{{ sourdoughPercentage }}%</span>
-            <input v-model.number="sourdoughPercentage" class="mt-4 block w-full accent-gold" data-testid="sourdough-percentage" type="range" min="0" max="50" step="1" />
+          <label class="group/input block">
+            <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("flour") }}</span>
+            <input v-model.number="flour" class="mt-3 block w-full border-2 border-gold/30 bg-white px-4 py-3 font-medium text-gray_dark hover:border-gold/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 transition-all duration-300" data-testid="flour-amount" type="number" min="100" max="5000" step="10" />
           </label>
-        </template>
 
-        <label class="mt-7 block">
-          <span class="font-semibold">{{ t("salt") }}</span>
-          <span class="float-right inline-block min-w-[4ch] text-right tabular-nums text-sm">{{ saltPercentage }}%</span>
-          <input v-model.number="saltPercentage" class="mt-4 block w-full accent-gold" type="range" min="1" max="3" step="0.1" />
-        </label>
+          <label class="group/slider block">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("hydration") }}</span>
+              <span class="font-bold text-gray_dark tabular-nums">{{ hydration }}%</span>
+            </div>
+            <input v-model.number="hydration" class="mt-3 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" type="range" :min="bakeType === 'sourdough' ? 60 : 50" :max="bakeType === 'sourdough' ? 100 : 80" step="1" />
+          </label>
+
+          <template v-if="bakeType === 'sourdough'">
+            <label class="group/slider block">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("sourdough_percentage") }}</span>
+                <span class="font-bold text-gray_dark tabular-nums">{{ sourdoughPercentage }}%</span>
+              </div>
+              <input v-model.number="sourdoughPercentage" class="mt-3 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" data-testid="sourdough-percentage" type="range" min="0" max="50" step="1" />
+            </label>
+          </template>
+
+          <label class="group/slider block">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("salt") }}</span>
+              <span class="font-bold text-gray_dark tabular-nums">{{ saltPercentage }}%</span>
+            </div>
+            <input v-model.number="saltPercentage" class="mt-3 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" type="range" min="1" max="3" step="0.1" />
+          </label>
+        </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <button class="border border-gray_dark px-5 py-3 font-semibold" type="button" @click="resetCalculator">
+          <button class="bg-gradient-to-r from-gold to-gold/80 px-6 py-3 font-bold text-[#2B2118] hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300" type="button" @click="resetCalculator">
             {{ t("reset") }}
           </button>
-          <button v-if="bakeType === 'sourdough'" class="border border-gray_dark px-5 py-3 font-semibold" data-testid="sourdough-settings-toggle" type="button" :aria-expanded="showSourdoughSettings" @click="showSourdoughSettings = !showSourdoughSettings">
+          <button v-if="bakeType === 'sourdough'" class="border-2 border-gold/30 px-6 py-3 font-bold text-gray_dark hover:border-gold/60 hover:bg-gold/5 transition-all duration-300" data-testid="sourdough-settings-toggle" type="button" :aria-expanded="showSourdoughSettings" @click="showSourdoughSettings = !showSourdoughSettings">
             {{ t("sourdough_settings") }}
           </button>
         </div>
 
-        <section v-if="bakeType === 'sourdough' && showSourdoughSettings" class="mt-4 border border-gray-300 p-4" data-testid="sourdough-settings-panel">
+        <section v-if="bakeType === 'sourdough' && showSourdoughSettings" class="mt-6 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg" data-testid="sourdough-settings-panel">
           <label class="block">
-            <span class="font-semibold">{{ t("sourdough_hydration") }}</span>
-            <span class="float-right inline-block min-w-[4ch] text-right tabular-nums text-sm">{{ sourdoughHydration }}%</span>
-            <input v-model.number="sourdoughHydration" class="mt-4 block w-full accent-gold" type="range" min="50" max="150" step="5" />
-            <span class="mt-2 block text-sm text-gray-600">{{ t("sourdough_ratio", { flour: formatWeight(sourdoughFlour), water: formatWeight(sourdoughWater) }) }}</span>
+            <span class="font-semibold text-gray_dark text-sm uppercase tracking-wide">{{ t("sourdough_hydration") }}</span>
+            <div class="mt-3 flex items-center justify-between mb-2">
+              <span class="font-bold text-gray_dark tabular-nums">{{ sourdoughHydration }}%</span>
+            </div>
+            <input v-model.number="sourdoughHydration" class="mt-2 block w-full h-2 bg-gold/20 rounded-full accent-gold cursor-pointer" type="range" min="50" max="150" step="5" />
+            <span class="mt-3 block text-sm font-medium text-gray_dark">{{ t("sourdough_ratio", { flour: formatWeight(sourdoughFlour), water: formatWeight(sourdoughWater) }) }}</span>
           </label>
         </section>
       </form>
 
-      <section class="min-w-0 bg-gray p-6 sm:p-8" aria-live="polite" aria-labelledby="recipe-title">
-        <p class="text-sm font-semibold uppercase tracking-widest">{{ t(bakeType) }}</p>
-        <h2 id="recipe-title" class="mt-2 text-2xl font-semibold">{{ t("ingredients") }}</h2>
-        <p class="mt-2">{{ t("recipe_for", { flour: formatWeight(flour), hydration }) }}</p>
+      <section class="relative overflow-hidden rounded-lg min-w-0 bg-gradient-to-br from-gold/5 to-gold/10 p-6 shadow-lg sm:p-8 border border-gold/20 transition-all duration-500 hover:shadow-xl hover:border-gold/40" aria-live="polite" aria-labelledby="recipe-title">
+        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <div class="flex items-baseline justify-between mb-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-gray_dark">{{ t(bakeType) }}</p>
+            <span class="text-5xl opacity-20">🍞</span>
+          </div>
+          <h2 id="recipe-title" class="text-2xl font-bold text-gray_dark">{{ t("ingredients") }}</h2>
+          <p class="mt-3 text-sm font-medium text-gray_dark">{{ t("recipe_for", { flour: formatWeight(flour), hydration }) }}</p>
 
-        <dl class="mt-7 divide-y divide-gray-400 border-y border-gray-400">
-          <div class="flex items-center justify-between py-4"><dt>{{ t("flour_to_add") }}</dt><dd class="min-w-[6ch] shrink-0 text-right text-xl font-semibold tabular-nums">{{ formatWeight(bakeType === "sourdough" ? addedFlour : flour) }} g</dd></div>
-          <div class="flex items-center justify-between py-4"><dt>{{ t("water_to_add") }}</dt><dd class="min-w-[6ch] shrink-0 text-right text-xl font-semibold tabular-nums">{{ formatWeight(bakeType === "sourdough" ? addedWater : totalWater) }} g</dd></div>
-          <div v-if="bakeType === 'sourdough'" class="flex items-center justify-between py-4"><dt>{{ t("sourdough_amount") }}</dt><dd class="min-w-[6ch] shrink-0 text-right text-xl font-semibold tabular-nums">{{ formatWeight(sourdoughAmount) }} g</dd></div>
-          <div class="flex items-center justify-between py-4"><dt>{{ t("salt") }}</dt><dd class="min-w-[6ch] shrink-0 text-right text-xl font-semibold tabular-nums">{{ formatWeight(salt) }} g</dd></div>
-        </dl>
+          <dl class="mt-8 space-y-3">
+            <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-semibold text-gray_dark">{{ t("flour_to_add") }}</dt>
+                <dd class="text-2xl font-bold text-gray_dark tabular-nums">{{ formatWeight(bakeType === "sourdough" ? addedFlour : flour) }} g</dd>
+              </div>
+            </div>
+            <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-semibold text-gray_dark">{{ t("water_to_add") }}</dt>
+                <dd class="text-2xl font-bold text-gray_dark tabular-nums">{{ formatWeight(bakeType === "sourdough" ? addedWater : totalWater) }} g</dd>
+              </div>
+            </div>
+            <div v-if="bakeType === 'sourdough'" class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-semibold text-gray_dark">{{ t("sourdough_amount") }}</dt>
+                <dd class="text-2xl font-bold text-gray_dark tabular-nums">{{ formatWeight(sourdoughAmount) }} g</dd>
+              </div>
+            </div>
+            <div class="group/item p-4 bg-white/50 hover:bg-white/80 rounded-lg transition-all duration-300 hover:shadow-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-semibold text-gray_dark">{{ t("salt") }}</dt>
+                <dd class="text-2xl font-bold text-gray_dark tabular-nums">{{ formatWeight(salt) }} g</dd>
+              </div>
+            </div>
+          </dl>
 
-        <aside v-if="bakeType === 'sourdough'" class="mt-8 border-l-4 border-gold pl-4">
-          <h3 class="font-semibold">{{ t("sourdough_note_title") }}</h3>
-          <p class="mt-1 text-sm">{{ t("sourdough_note", { flour: formatWeight(sourdoughFlour), water: formatWeight(sourdoughWater) }) }}</p>
-        </aside>
+          <aside v-if="bakeType === 'sourdough'" class="mt-8 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg">
+            <h3 class="font-bold text-gray_dark">{{ t("sourdough_note_title") }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray_dark">{{ t("sourdough_note", { flour: formatWeight(sourdoughFlour), water: formatWeight(sourdoughWater) }) }}</p>
+          </aside>
 
-        <aside class="mt-8 border-l-4 border-gray_dark pl-4">
-          <h3 class="font-semibold">{{ t("guide_title") }}</h3>
-          <p class="mt-1 text-sm">{{ t("guide_summary") }}</p>
-          <router-link class="mt-3 inline-block font-semibold underline" to="/hydration-guide">{{ t("guide_link") }}</router-link>
-        </aside>
+          <aside class="mt-8 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg">
+            <h3 class="font-bold text-gray_dark">{{ t("guide_title") }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray_dark">{{ t("guide_summary") }}</p>
+            <router-link class="mt-4 inline-block rounded bg-gradient-to-r from-gold to-gold/80 px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-guide">{{ t("guide_link") }}</router-link>
+          </aside>
+        </div>
       </section>
     </section>
-    <article class="mx-auto max-w-3xl space-y-10 px-6 pb-12 sm:pb-16">
-      <section aria-labelledby="calculator-method-heading">
-        <h2 id="calculator-method-heading" class="text-2xl font-semibold">{{ t("method_title") }}</h2>
-        <p class="mt-4">{{ t("method_text") }}</p>
+
+    <article class="mx-auto max-w-3xl space-y-14 px-6 pb-12 sm:pb-16">
+      <section aria-labelledby="calculator-method-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <h2 id="calculator-method-heading" class="text-2xl font-bold text-gray_dark">{{ t("method_title") }}</h2>
+        <p class="mt-4 leading-relaxed text-gray_dark">{{ t("method_text") }}</p>
       </section>
 
-      <section aria-labelledby="hydration-calculator-faq-heading">
-        <h2 id="hydration-calculator-faq-heading" class="text-2xl font-semibold">{{ t("faq_title") }}</h2>
-        <div class="mt-5 divide-y divide-gray-300 border-y border-gray-300">
-          <section v-for="item in ['formula', 'starter', 'percentage']" :key="item" class="py-5">
-            <h3 class="font-semibold">{{ t(`faq_${item}_question`) }}</h3>
-            <p class="mt-2">{{ t(`faq_${item}_answer`) }}</p>
+      <section aria-labelledby="hydration-calculator-faq-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <h2 id="hydration-calculator-faq-heading" class="text-2xl font-bold text-gray_dark">{{ t("faq_title") }}</h2>
+        <div class="mt-5 divide-y divide-gold/20">
+          <section v-for="item in ['formula', 'starter', 'percentage']" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
+            <h3 class="font-semibold text-gray_dark">{{ t(`faq_${item}_question`) }}</h3>
+            <p class="mt-2 leading-relaxed text-gray_dark">{{ t(`faq_${item}_answer`) }}</p>
           </section>
         </div>
       </section>

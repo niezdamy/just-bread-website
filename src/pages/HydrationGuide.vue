@@ -104,93 +104,105 @@ useHead({
 
 <template>
   <main class="min-h-screen bg-whtite_gray text-gray_dark">
-    <header class="bg-gold px-6 py-14 text-center sm:py-20">
-      <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
-      <h1 class="mx-auto mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">Hydratacja ciasta – co to jest?</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-lg">Prosty wskaźnik, który pomaga przewidzieć konsystencję ciasta i dobrać ilość wody do wypieku.</p>
+    <header class="relative overflow-hidden bg-gradient-to-br from-gold to-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
+      <div class="absolute -right-20 top-0 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
+      <div class="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+      <div class="relative z-10">
+        <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
+        <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-bold sm:text-5xl">Hydratacja ciasta – co to jest?</h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg">Prosty wskaźnik, który pomaga przewidzieć konsystencję ciasta i dobrać ilość wody do wypieku.</p>
+      </div>
     </header>
 
-    <article class="mx-auto max-w-3xl space-y-10 px-6 py-12 sm:py-16">
-      <section>
-        <h2 class="text-2xl font-semibold">Czym jest hydratacja ciasta?</h2>
-        <p class="mt-4">Hydratacja określa, ile wody przypada na 100 g mąki. Ciasto o hydratacji 70% zawiera 70 g wody na każde 100 g mąki. To procent piekarski: mąka zawsze stanowi 100%, a woda jest liczona względem jej masy.</p>
-        <p class="mt-4">Przy 500 g mąki i hydratacji 70% potrzebujesz 350 g wody. Wyższa wartość zwykle daje bardziej miękki, otwarty miękisz, ale ciasto staje się luźniejsze i wymaga lepszej techniki składania oraz formowania.</p>
+    <article class="mx-auto max-w-3xl space-y-14 px-6 py-12 sm:py-16">
+      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <h2 class="text-2xl font-bold text-gray_dark">Czym jest hydratacja ciasta?</h2>
+        <p class="mt-4 leading-relaxed text-gray_dark">Hydratacja określa, ile wody przypada na 100 g mąki. Ciasto o hydratacji 70% zawiera 70 g wody na każde 100 g mąki. To procent piekarski: mąka zawsze stanowi 100%, a woda jest liczona względem jej masy.</p>
+        <p class="mt-4 leading-relaxed text-gray_dark">Przy 500 g mąki i hydratacji 70% potrzebujesz 350 g wody. Wyższa wartość zwykle daje bardziej miękki, otwarty miękisz, ale ciasto staje się luźniejsze i wymaga lepszej techniki składania oraz formowania.</p>
       </section>
 
-      <section>
-        <h2 class="text-2xl font-semibold">Jak obliczyć hydratację?</h2>
-        <p class="mt-4">Podziel masę całej wody przez masę całej mąki, a następnie pomnóż wynik przez 100. Do obu wartości wlicz składniki znajdujące się w zakwasie.</p>
-        <p class="mt-4 border-l-4 border-gold pl-5 font-semibold">hydratacja = (cała woda / cała mąka) x 100%</p>
-        <p class="mt-4">Przykładowo, 100 g zakwasu o hydratacji 100% zawiera 50 g mąki i 50 g wody. Te ilości należy doliczyć do całej receptury, aby końcowy wynik był poprawny.</p>
+      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <h2 class="text-2xl font-bold text-gray_dark">Jak obliczyć hydratację?</h2>
+        <p class="mt-4 leading-relaxed text-gray_dark">Podziel masę całej wody przez masę całej mąki, a następnie pomnóż wynik przez 100. Do obu wartości wlicz składniki znajdujące się w zakwasie.</p>
+        <p class="mt-6 p-4 bg-gold/5 border-l-4 border-gold rounded-r-lg font-semibold text-gray_dark">hydratacja = (cała woda / cała mąka) x 100%</p>
+        <p class="mt-4 leading-relaxed text-gray_dark">Przykładowo, 100 g zakwasu o hydratacji 100% zawiera 50 g mąki i 50 g wody. Te ilości należy doliczyć do całej receptury, aby końcowy wynik był poprawny.</p>
       </section>
 
-      <section>
-        <h2 class="text-2xl font-semibold">Najpopularniejsze hydratacje wypieków</h2>
-        <div class="mt-5 overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead class="border-b-2 border-gray_dark">
-              <tr>
-                <th class="py-3 pr-5 font-semibold">Zdjęcie</th>
-                <th class="py-3 pr-5 font-semibold">Wypiek</th>
-                <th class="py-3 pr-5 font-semibold">Typowy zakres</th>
-                <th class="py-3 font-semibold">Charakterystyka</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-300">
-              <tr>
-                <td class="py-3 pr-5">
-                  <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gray_dark" type="button" :aria-label="`Powiększ zdjęcie: ${yeastRolls.alt}`" @click="selectedImage = yeastRolls">
-                    <img class="h-16 w-20 rounded-lg object-cover" :src="yeastRolls.src" :alt="yeastRolls.alt" width="80" height="64" loading="lazy" />
-                  </button>
-                </td>
-                <td class="py-4 pr-5 font-semibold">Bułki i proste ciasto drożdżowe</td><td class="py-4 pr-5">55-65%</td><td class="py-4">Stabilne, łatwe do wyrabiania i formowania.</td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-5">
-                  <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gray_dark" type="button" :aria-label="`Powiększ zdjęcie: ${pizza.alt}`" @click="selectedImage = pizza">
-                    <img class="h-16 w-20 rounded-lg object-cover" :src="pizza.src" :alt="pizza.alt" width="80" height="64" loading="lazy" />
-                  </button>
-                </td>
-                <td class="py-4 pr-5 font-semibold">Pizza</td><td class="py-4 pr-5">60-70%</td><td class="py-4">Elastyczne ciasto, wygodne do rozciągania.</td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-5">
-                  <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gray_dark" type="button" :aria-label="`Powiększ zdjęcie: ${yeastBread.alt}`" @click="selectedImage = yeastBread">
-                    <img class="h-16 w-20 rounded-lg object-cover" :src="yeastBread.src" :alt="yeastBread.alt" width="80" height="64" loading="lazy" />
-                  </button>
-                </td>
-                <td class="py-4 pr-5 font-semibold">Chleb drożdżowy</td><td class="py-4 pr-5">65-75%</td><td class="py-4">Dobry punkt wyjścia do codziennego chleba.</td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-5">
-                  <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gray_dark" type="button" :aria-label="`Powiększ zdjęcie: ${sourdoughBread.alt}`" @click="selectedImage = sourdoughBread">
-                    <img class="h-16 w-20 rounded-lg object-cover" :src="sourdoughBread.src" :alt="sourdoughBread.alt" width="80" height="64" loading="lazy" />
-                  </button>
-                </td>
-                <td class="py-4 pr-5 font-semibold">Chleb na zakwasie</td><td class="py-4 pr-5">70-80%</td><td class="py-4">Bardziej otwarty miękisz; wymaga składania ciasta.</td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-5">
-                  <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gray_dark" type="button" :aria-label="`Powiększ zdjęcie: ${focaccia.alt}`" @click="selectedImage = focaccia">
-                    <img class="h-16 w-20 rounded-lg object-cover" :src="focaccia.src" :alt="focaccia.alt" width="80" height="64" loading="lazy" />
-                  </button>
-                </td>
-                <td class="py-4 pr-5 font-semibold">Focaccia i ciabatta</td><td class="py-4 pr-5">75-90%</td><td class="py-4">Bardzo wilgotne ciasto z dużymi pęcherzami powietrza.</td>
-              </tr>
-            </tbody>
-          </table>
+      <section class="group/article">
+        <h2 class="text-2xl font-bold text-gray_dark">Najpopularniejsze hydratacje wypieków</h2>
+        <div class="mt-6 overflow-x-auto">
+          <div class="border border-gold/20 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 hover:border-gold/40">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-gradient-to-r from-gold/10 to-gold/5 border-b border-gold/20">
+                <tr>
+                  <th class="py-4 px-5 font-bold text-gray_dark uppercase tracking-wide text-sm">Zdjęcie</th>
+                  <th class="py-4 px-5 font-bold text-gray_dark uppercase tracking-wide text-sm">Wypiek</th>
+                  <th class="py-4 px-5 font-bold text-gray_dark uppercase tracking-wide text-sm">Typowy zakres</th>
+                  <th class="py-4 px-5 font-bold text-gray_dark uppercase tracking-wide text-sm">Charakterystyka</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold/10">
+                <tr class="hover:bg-gold/5 transition-colors duration-300">
+                  <td class="py-4 px-5">
+                    <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gold hover:shadow-md transition-all duration-300" type="button" :aria-label="`Powiększ zdjęcie: ${yeastRolls.alt}`" @click="selectedImage = yeastRolls">
+                      <img class="h-16 w-20 rounded-lg object-cover hover:scale-110 transition-transform duration-300" :src="yeastRolls.src" :alt="yeastRolls.alt" width="80" height="64" loading="lazy" />
+                    </button>
+                  </td>
+                  <td class="py-4 px-5 font-semibold text-gray_dark">Bułki i proste ciasto drożdżowe</td><td class="py-4 px-5 font-bold text-gray_dark">55-65%</td><td class="py-4 px-5 text-gray_dark">Stabilne, łatwe do wyrabiania i formowania.</td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors duration-300">
+                  <td class="py-4 px-5">
+                    <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gold hover:shadow-md transition-all duration-300" type="button" :aria-label="`Powiększ zdjęcie: ${pizza.alt}`" @click="selectedImage = pizza">
+                      <img class="h-16 w-20 rounded-lg object-cover hover:scale-110 transition-transform duration-300" :src="pizza.src" :alt="pizza.alt" width="80" height="64" loading="lazy" />
+                    </button>
+                  </td>
+                  <td class="py-4 px-5 font-semibold text-gray_dark">Pizza</td><td class="py-4 px-5 font-bold text-gray_dark">60-70%</td><td class="py-4 px-5 text-gray_dark">Elastyczne ciasto, wygodne do rozciągania.</td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors duration-300">
+                  <td class="py-4 px-5">
+                    <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gold hover:shadow-md transition-all duration-300" type="button" :aria-label="`Powiększ zdjęcie: ${yeastBread.alt}`" @click="selectedImage = yeastBread">
+                      <img class="h-16 w-20 rounded-lg object-cover hover:scale-110 transition-transform duration-300" :src="yeastBread.src" :alt="yeastBread.alt" width="80" height="64" loading="lazy" />
+                    </button>
+                  </td>
+                  <td class="py-4 px-5 font-semibold text-gray_dark">Chleb drożdżowy</td><td class="py-4 px-5 font-bold text-gray_dark">65-75%</td><td class="py-4 px-5 text-gray_dark">Dobry punkt wyjścia do codziennego chleba.</td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors duration-300">
+                  <td class="py-4 px-5">
+                    <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gold hover:shadow-md transition-all duration-300" type="button" :aria-label="`Powiększ zdjęcie: ${sourdoughBread.alt}`" @click="selectedImage = sourdoughBread">
+                      <img class="h-16 w-20 rounded-lg object-cover hover:scale-110 transition-transform duration-300" :src="sourdoughBread.src" :alt="sourdoughBread.alt" width="80" height="64" loading="lazy" />
+                    </button>
+                  </td>
+                  <td class="py-4 px-5 font-semibold text-gray_dark">Chleb na zakwasie</td><td class="py-4 px-5 font-bold text-gray_dark">70-80%</td><td class="py-4 px-5 text-gray_dark">Bardziej otwarty miękisz; wymaga składania ciasta.</td>
+                </tr>
+                <tr class="hover:bg-gold/5 transition-colors duration-300">
+                  <td class="py-4 px-5">
+                    <button class="block rounded-lg focus:outline-none focus:ring-2 focus:ring-gold hover:shadow-md transition-all duration-300" type="button" :aria-label="`Powiększ zdjęcie: ${focaccia.alt}`" @click="selectedImage = focaccia">
+                      <img class="h-16 w-20 rounded-lg object-cover hover:scale-110 transition-transform duration-300" :src="focaccia.src" :alt="focaccia.alt" width="80" height="64" loading="lazy" />
+                    </button>
+                  </td>
+                  <td class="py-4 px-5 font-semibold text-gray_dark">Focaccia i ciabatta</td><td class="py-4 px-5 font-bold text-gray_dark">75-90%</td><td class="py-4 px-5 text-gray_dark">Bardzo wilgotne ciasto z dużymi pęcherzami powietrza.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section>
-        <h2 class="text-2xl font-semibold">Od czego zacząć?</h2>
-        <p class="mt-4">Jeśli dopiero zaczynasz, wybierz hydratację 65% dla wypieków drożdżowych albo 70% dla chleba na zakwasie. Zmieniaj ją małymi krokami, po 2–3 punkty procentowe. Rodzaj i świeżość mąki oraz sposób prowadzenia ciasta wpływają na to, ile wody rzeczywiście wchłonie.</p>
+      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <h2 class="text-2xl font-bold text-gray_dark">Od czego zacząć?</h2>
+        <p class="mt-4 leading-relaxed text-gray_dark">Jeśli dopiero zaczynasz, wybierz hydratację 65% dla wypieków drożdżowych albo 70% dla chleba na zakwasie. Zmieniaj ją małymi krokami, po 2–3 punkty procentowe. Rodzaj i świeżość mąki oraz sposób prowadzenia ciasta wpływają na to, ile wody rzeczywiście wchłonie.</p>
       </section>
 
-      <aside class="border-l-4 border-gold bg-gray px-6 py-5">
-        <h2 class="text-xl font-semibold">Oblicz składniki</h2>
-        <p class="mt-2">Kalkulator hydratacji uwzględnia wodę i mąkę zawarte w zakwasie, a następnie podaje dokładne ilości składników do dodania.</p>
-        <router-link class="mt-4 inline-block font-semibold underline" to="/hydration-calculator">Przejdź do kalkulatora hydratacji</router-link>
+      <aside class="relative overflow-hidden p-6 sm:p-8 bg-gradient-to-br from-gold/5 to-gold/10 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xl font-bold text-gray_dark">Oblicz składniki</h2>
+            <span class="text-4xl opacity-20">📊</span>
+          </div>
+          <p class="mt-2 leading-relaxed text-gray_dark">Kalkulator hydratacji uwzględnia wodę i mąkę zawarte w zakwasie, a następnie podaje dokładne ilości składników do dodania.</p>
+          <router-link class="mt-4 inline-block rounded bg-gradient-to-r from-gold to-gold/80 px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-calculator">Przejdź do kalkulatora hydratacji</router-link>
+        </div>
       </aside>
     </article>
     <div
