@@ -45,141 +45,200 @@ useHead({
 
 <template>
   <main class="mx-auto flex w-full max-w-[1360px] flex-col bg-whtite_gray">
-    <div class=" flex flex-col justify-between items-center content-center sm:flex-row ">
-      <div class="sm:ml-32 ">
-        <img class="object-scale-down" src="../assets/Logo_Just_Bread.svg" alt="Just Bread" width="238" height="104" />
-        <h1 class="mb-4 text-xl whitespace-pre-line">{{ t('welcome') }}</h1>
+    <!-- Hero Section -->
+    <div class="flex flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row sm:gap-12 sm:px-6 sm:py-16">
+      <div class="w-full text-center sm:ml-8 sm:w-auto sm:text-left">
+        <img class="mx-auto h-20 w-auto sm:mx-0 sm:h-24" src="../assets/Logo_Just_Bread.svg" alt="Just Bread" width="238" height="104" />
+        <h1 class="mb-4 mt-4 text-2xl font-bold sm:text-3xl">{{ t('welcome') }}</h1>
         <download-buttons></download-buttons>
       </div>
-      <img class="object-scale-down max-h-96 my-8 sm:max-h-full" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
+      <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
     </div>
 
-    <section class="mx-6 my-12 rounded-3xl bg-gray p-6 sm:mx-12 sm:p-10 lg:mx-20" aria-labelledby="home-tools-heading">
-      <header class="max-w-3xl">
-        <p class="text-sm font-semibold uppercase tracking-widest text-[#80571f]">{{ t('tools_eyebrow') }}</p>
-        <h2 id="home-tools-heading" class="mt-3 text-3xl font-semibold">{{ t('tools_title') }}</h2>
-        <p class="mt-3 text-lg">{{ t('tools_intro') }}</p>
-      </header>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <RouterLink to="/recipes" class="flex flex-col border border-gray-300 bg-white p-6 transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark">
-          <h3 class="text-xl font-semibold">{{ t('recipes_card_title') }}</h3>
-          <p class="mt-3 flex-1">{{ t('recipes_card_text') }}</p>
-          <span class="mt-6 font-semibold underline">{{ t('recipes_card_link') }} <span aria-hidden="true">→</span></span>
-        </RouterLink>
-        <RouterLink to="/pizza-calculator" class="flex flex-col border border-gray-300 bg-white p-6 transition-colors hover:border-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark">
-          <h3 class="text-xl font-semibold">{{ t('pizza_card_title') }}</h3>
-          <p class="mt-3 flex-1">{{ t('pizza_card_text') }}</p>
-          <span class="mt-6 font-semibold underline">{{ t('pizza_card_link') }} <span aria-hidden="true">→</span></span>
-        </RouterLink>
-      </div>
-    </section>
+    <img class="h-auto w-full" src="../assets/home_2.png" :alt="t('sourdough_bread_alt')" width="1360" height="440" loading="lazy" />
 
-    <img class="object-scale-down" src="../assets/home_2.png" :alt="t('sourdough_bread_alt')" width="1360" height="440" loading="lazy" />
-
-    <div class="flex flex-col w-full justify-center sm:flex-row">
-      <div class="flex flex-col m-16 mt-8 mb-0 justify-center">
-        <div class="flex flex-col bg-gray p-12 rounded-3xl justify-center items-center">
-          <img class="object-scale-down" src="../assets/home_phone_1.png" :alt="t('recipes_screen_alt')" width="330" height="670" loading="lazy" />
-          <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_1_description') }}</p>
+    <!-- Main Content Grid -->
+    <div class="flex flex-col gap-8 px-4 py-8 sm:gap-12 sm:flex-row sm:px-6 sm:py-16">
+      <div class="flex flex-col gap-6 sm:gap-8">
+        <!-- Phone Screen 1 -->
+        <div class="flex flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-10">
+          <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_phone_1.png" :alt="t('recipes_screen_alt')" width="330" height="670" loading="lazy" />
+          <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_1_description') }}</p>
         </div>
-        <img class="object-scale-down my-4" src="../assets/home_3.png" :alt="t('bread_preparation_alt')" width="440" height="700" loading="lazy" />
 
-        <div class="flex flex-col w-full p-4 bg-gold rounded-3xl">
-          <div class="flex items-center">
-            <img class="object-scale-down m-2 w-12 h-12" src="../assets/logo_white.svg" alt="" width="48" height="48" loading="lazy" />
-            <div class="flex mr-4 my-2 w-full justify-between text-lg font-semibold text-gray_dark">
-              <p class="">JUSTBREAD</p>
-              <p>{{ t('modal1_text3') }}</p>
+        <!-- Bread Image -->
+        <img class="h-auto w-full" src="../assets/home_3.png" :alt="t('bread_preparation_alt')" width="440" height="700" loading="lazy" />
+
+        <!-- Gold Banner -->
+        <div class="flex flex-col gap-3 rounded-2xl bg-gold p-5 sm:rounded-3xl sm:p-6">
+          <div class="flex items-center gap-3">
+            <img class="h-10 w-10 sm:h-12 sm:w-12" src="../assets/logo_white.svg" alt="" width="48" height="48" loading="lazy" />
+            <div class="flex w-full items-center justify-between gap-2">
+              <p class="font-semibold text-gray_dark">JUSTBREAD</p>
+              <p class="text-sm font-medium text-gray_dark sm:text-base">{{ t('modal1_text3') }}</p>
             </div>
           </div>
-          <p class="ml-2 text-2xl font-semibold">{{ t('modal1_text1') }}</p>
-          <p class="ml-2 my-2 text-lg">{{ t('modal1_text2') }}</p>
+          <p class="text-xl font-semibold text-gray_dark sm:text-2xl">{{ t('modal1_text1') }}</p>
+          <p class="text-base text-gray_dark sm:text-lg">{{ t('modal1_text2') }}</p>
         </div>
-        <p class="my-12 w-full whitespace-pre-wrap text-2xl">{{ t('modal2_text') }}</p>
+
+        <p class="whitespace-pre-wrap text-xl font-semibold sm:text-2xl">{{ t('modal2_text') }}</p>
       </div>
 
-      <div class="flex flex-col mt-8 mb-0 ">
-        <h2 class="pb-8 font-semibold text-5xl whitespace-pre-wrap">{{ t('text_1') }}</h2>
-        <p class="pt-0 text-2xl whitespace-pre-wrap">{{ t('text_2') }}</p>
+      <!-- Right Column -->
+      <div class="flex flex-col gap-6 sm:gap-8">
+        <h2 class="text-3xl font-bold sm:text-5xl whitespace-pre-wrap">{{ t('text_1') }}</h2>
+        <p class="text-xl sm:text-2xl whitespace-pre-wrap">{{ t('text_2') }}</p>
 
-        <img class="object-scale-down my-24" src="../assets/home_4.png" :alt="t('home_baking_alt')" width="555" height="350" loading="lazy" />
+        <img class="h-auto w-full max-w-md" src="../assets/home_4.png" :alt="t('home_baking_alt')" width="555" height="350" loading="lazy" />
 
-        <div class="flex w-full justify-center mb-8 sm:justify-end sm:mb-0">
-          <div class="flex flex-col bg-gray p-12 rounded-3xl justify-center items-center">
-            <img class="object-scale-down" src="../assets/home_phone_2.png" :alt="t('knowledge_screen_alt')" width="330" height="670" loading="lazy" />
-            <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_2_description') }}</p>
+        <!-- Phone Screen 2 -->
+        <div class="flex flex-col items-center justify-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-10">
+          <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_phone_2.png" :alt="t('knowledge_screen_alt')" width="330" height="670" loading="lazy" />
+          <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_2_description') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="mx-4 flex flex-col items-center justify-center gap-6 rounded-2xl bg-white px-6 py-12 text-center sm:mx-6 sm:rounded-3xl sm:py-20" :aria-label="t('baking_section_alt')">
+      <p class="text-lg font-semibold sm:text-xl">{{ t('modal7_text_1') }}</p>
+      <p class="text-3xl font-bold sm:text-4xl">{{ t('modal7_text_2') }}</p>
+      <download-buttons></download-buttons>
+    </section>
+
+    <!-- Phone Screens Carousel -->
+    <div class="mt-8 overflow-x-auto px-2 sm:mt-12 sm:px-6">
+      <div class="flex gap-3 pb-4 sm:gap-4">
+        <div class="flex flex-shrink-0 flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
+          <img class="h-auto w-72 sm:w-80" src="../assets/home_phone_3.png" :alt="t('hydration_screen_alt')" width="330" height="670" loading="lazy" />
+          <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_3_description') }}</p>
+        </div>
+        <div class="flex flex-shrink-0 flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
+          <img class="h-auto w-72 sm:w-80" src="../assets/home_phone_4.png" :alt="t('timer_screen_alt')" width="330" height="670" loading="lazy" />
+          <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_4_description') }}</p>
+        </div>
+        <div class="flex flex-shrink-0 flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
+          <img class="h-auto w-72 sm:w-80" src="../assets/home_phone_5.png" :alt="t('healthy_recipe_screen_alt')" width="330" height="670" loading="lazy" />
+          <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_5_description') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Headline -->
+    <div class="mt-6 px-4 text-center sm:mt-12 sm:px-6">
+      <p class="whitespace-pre-wrap text-3xl font-bold text-gray_dark sm:text-5xl">{{ t('modal3_text') }}</p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="mt-6 flex flex-col gap-6 px-4 py-8 sm:mt-12 sm:flex-row sm:gap-8 sm:px-6 sm:py-12">
+      <img class="h-auto w-full max-w-sm sm:w-auto" src="../assets/home_6.png" :alt="t('homemade_bakes_alt')" width="555" height="416" loading="lazy" />
+
+      <div class="flex flex-col gap-6 rounded-2xl bg-gold p-6 sm:rounded-3xl sm:p-10">
+        <div>
+          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_1') }}</p>
+          <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_2') }}</p>
+        </div>
+
+        <div>
+          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_3') }}</p>
+          <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_4') }}</p>
+        </div>
+
+        <div>
+          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_5') }}</p>
+          <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_6') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="mx-4 rounded-2xl bg-gray px-6 py-8 text-center sm:mx-6 sm:rounded-3xl sm:px-8 sm:py-10">
+      <p class="whitespace-pre-line text-lg sm:text-2xl">{{ t('modal5_text') }}</p>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="flex flex-col items-center gap-6 px-4 py-12 text-center sm:px-6 sm:py-16">
+      <p class="whitespace-pre-wrap text-3xl font-bold sm:text-4xl">{{ t('modal6_text_1') }}</p>
+      <p class="text-2xl sm:text-3xl">{{ t('modal6_text_2') }}</p>
+      <p class="text-2xl sm:text-3xl">{{ t('modal6_text_3') }}</p>
+      <download-buttons></download-buttons>
+    </div>
+
+    <!-- Phone Screens Row -->
+    <div class="flex flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12 sm:flex-row">
+      <div class="flex flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
+        <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
+        <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_6_description') }}</p>
+      </div>
+    </div>
+
+    <!-- Recipe Gallery -->
+    <div class="overflow-x-auto px-2 py-8 sm:px-6">
+      <div class="flex gap-2 pb-4 sm:gap-4">
+        <img class="flex-shrink-0" src="../assets/home_7.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
+        <img class="flex-shrink-0" src="../assets/home_8.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
+        <img class="flex-shrink-0" src="../assets/home_9.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
+        <img class="flex-shrink-0" src="../assets/home_10.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
+      </div>
+    </div>
+
+    <section class="relative mx-6 my-12 overflow-hidden sm:mx-12 lg:mx-20" aria-labelledby="home-tools-heading">
+      <div class="relative rounded-3xl bg-gold p-8 sm:p-10 lg:p-12">
+        <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold/20 blur-3xl opacity-50"></div>
+        <div class="absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-gold/10 blur-2xl opacity-40"></div>
+
+        <div class="relative z-10">
+          <header class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-widest text-[#2B2118]">{{ t('tools_eyebrow') }}</p>
+            <h2 id="home-tools-heading" class="mt-3 text-4xl font-bold text-[#2B2118] lg:text-5xl">{{ t('tools_title') }}</h2>
+            <p class="mt-4 text-lg leading-relaxed text-[#2B2118]">{{ t('tools_intro') }}</p>
+          </header>
+
+          <div class="mt-10 grid gap-6 xl:grid-cols-3 xl:gap-8">
+            <RouterLink 
+              to="/recipes" 
+              class="group xl:col-span-2 flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+            >
+              <div class="flex h-full flex-col p-8 sm:p-10">
+                <div class="flex items-start justify-between">
+                  <div class="flex-1">
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">📖 {{ t('recipes_badge') }}</span>
+                    <h3 class="mt-4 text-3xl font-bold text-gray_dark sm:text-4xl">{{ t('recipes_card_title') }}</h3>
+                    <p class="mt-4 flex-1 text-lg text-gray_dark">{{ t('recipes_card_text') }}</p>
+                  </div>
+                  <div class="ml-6 hidden flex-shrink-0 text-6xl sm:block opacity-20 group-hover:opacity-30 transition-opacity">📖</div>
+                </div>
+                <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
+                  {{ t('recipes_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </RouterLink>
+
+            <RouterLink 
+              to="/pizza-calculator" 
+              class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+            >
+              <div class="relative flex h-full flex-col p-8 sm:p-10">
+                <div class="absolute -right-16 -top-16 text-7xl opacity-5 group-hover:opacity-10 transition-opacity">🍕</div>
+                <div class="flex items-start justify-between">
+                  <div class="flex-1">
+                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
+                    <h3 class="mt-4 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
+                    <p class="mt-4 flex-1 text-base text-gray_dark">{{ t('pizza_card_text') }}</p>
+                  </div>
+                </div>
+                <span class="mt-6 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
+                  {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </RouterLink>
           </div>
         </div>
       </div>
-    </div>
-
-    <section class="h-96 mb-8 bg-white rounded-3xl" :aria-label="t('baking_section_alt')">
-      <div class="flex flex-col w-full h-full justify-center items-center text-gray_dark">
-        <p class="text-xl font-semibold">{{ t('modal7_text_1') }}</p>
-        <p class="my-2 text-4xl font-semibold">{{ t('modal7_text_2') }}</p>
-        <download-buttons></download-buttons>
-      </div>
     </section>
-
-    <div class="flex mb-8 justify-between w-full overflow-auto ">
-      <div class="flex flex-col bg-gray m-2 p-8 rounded-3xl justify-center items-center">
-        <img class="object-scale-down" src="../assets/home_phone_3.png" :alt="t('hydration_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_3_description') }}</p>
-      </div>
-      <div class="flex flex-col bg-gray m-2 p-8 rounded-3xl justify-center items-center">
-        <img class="object-scale-down" src="../assets/home_phone_4.png" :alt="t('timer_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_4_description') }}</p>
-      </div>
-      <div class="flex flex-col bg-gray m-2 p-8 rounded-3xl justify-center items-center">
-        <img class="object-scale-down" src="../assets/home_phone_5.png" :alt="t('healthy_recipe_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_5_description') }}</p>
-      </div>
-    </div>
-
-    <div class="flex justify-center text-center">
-      <p class="text-5xl my-8 font-semibold text-gold whitespace-pre-wrap "> {{ t('modal3_text') }}</p>
-    </div>
-
-    <div class="flex flex-col my-8 justify-center text-center sm:flex-row">
-
-      <img class="object-scale-down" src="../assets/home_6.png" :alt="t('homemade_bakes_alt')" width="555" height="416" loading="lazy" />
-
-      <div class="flex flex-col ml-4 bg-gold p-8 px-16 rounded-3xl justify-center">
-        <p class="text-3xl font-semibold">{{ t('modal4_text_1') }} </p>
-        <p class="text-lg">{{ t('modal4_text_2') }} </p>
-
-        <p class="text-3xl mt-6 font-semibold">{{ t('modal4_text_3') }} </p>
-        <p class="text-lg">{{ t('modal4_text_4') }} </p>
-
-        <p class="text-3xl mt-6 font-semibold">{{ t('modal4_text_5') }}</p>
-        <p class="text-lg"> {{ t('modal4_text_6') }}</p>
-      </div>
-
-    </div>
-    <div class="flex w-full mb-8 justify-center bg-gray rounded-3xl">
-      <p class="m-6 text-2xl whitespace-pre-line text-center"> {{ t('modal5_text') }}</p>
-    </div>
-
-    <div class="flex flex-col w-full justify-center sm:flex-row">
-
-      <div class="flex flex-col justify-center items-center w-full text-center">
-        <p class="w-full text-4xl whitespace-pre-wrap font-semibold">{{ t('modal6_text_1') }}</p>
-        <p class="mt-12 text-3xl">{{ t('modal6_text_2') }}</p>
-        <p class="mb-8 text-3xl">{{ t('modal6_text_3') }}</p>
-        <download-buttons class="pb-8"></download-buttons>
-      </div>
-      <div class="flex flex-col bg-gray p-12  rounded-3xl justify-center items-center">
-        <img class="object-scale-down" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="mt-8 text-center text-xl font-semibold">{{ t('phone_screen_6_description') }}</p>
-      </div>
-    </div>
-
-    <div class="flex justify-between w-full overflow-auto scale-75 sm:scale-100 sm:my-8">
-      <img class="mx-2" src="../assets/home_7.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
-      <img class="mr-2" src="../assets/home_8.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
-      <img class="mr-2" src="../assets/home_9.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
-      <img class="mr-2" src="../assets/home_10.png" :alt="t('recipe_image_alt')" width="325" height="325" loading="lazy" />
-    </div>
 
     <navigation-bar></navigation-bar>
 
@@ -211,6 +270,8 @@ en:
   tools_eyebrow: Recipes and baking tools
   tools_title: Recipes and calculators for home baking
   tools_intro: Browse recipes for homemade bread, rolls, and pizza, or calculate the ingredients for Neapolitan pizza dough.
+  recipes_badge: Recipes
+  calculator_badge: Calculator
   recipes_card_title: Homemade baking recipes
   recipes_card_text: Explore the recipe list and find a tried-and-tested recipe for bread, rolls, or pizza.
   recipes_card_link: Browse all recipes
@@ -276,6 +337,8 @@ pl:
   tools_eyebrow: Przepisy i narzędzia do pieczenia
   tools_title: Przepisy i kalkulatory do domowego pieczenia
   tools_intro: Przejrzyj listę przepisów na domowe pieczywo lub oblicz składniki na ciasto do pizzy neapolitańskiej.
+  recipes_badge: Przepisy
+  calculator_badge: Kalkulator
   recipes_card_title: Przepisy na domowe wypieki
   recipes_card_text: Znajdź sprawdzony przepis na chleb, bułki lub pizzę na liście przepisów Just Bread.
   recipes_card_link: Zobacz listę przepisów

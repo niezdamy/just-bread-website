@@ -32,6 +32,8 @@ describe("Home", () => {
 
     expect(wrapper.get('a[href="/recipes"]').text()).toContain("Zobacz listę przepisów");
     expect(wrapper.get('a[href="/pizza-calculator"]').text()).toContain("Otwórz kalkulator pizzy");
+    expect(wrapper.get('a[href="/recipes"]').text()).toContain("📖 Przepisy");
+    expect(wrapper.get('a[href="/pizza-calculator"]').text()).toContain("🍕 Kalkulator");
     expect(wrapper.text()).toContain("Kalkulator ciasta na pizzę neapolitańską");
   });
 
@@ -40,5 +42,7 @@ describe("Home", () => {
 
     expect(wrapper.get('a[href="/recipes"]').text()).toContain("Browse all recipes");
     expect(wrapper.get('a[href="/pizza-calculator"]').text()).toContain("Open the pizza calculator");
+    expect(wrapper.get('a[href="/recipes"]').text()).toContain("📖 Recipes");
+    expect(wrapper.get('a[href="/pizza-calculator"]').text()).toContain("🍕 Calculator");
   });
 });
