@@ -183,7 +183,7 @@ useHead({
       </div>
     </div>
 
-    <section class="relative mx-6 my-12 overflow-hidden sm:mx-12 lg:mx-20" aria-labelledby="home-tools-heading">
+    <section class="relative mx-6 mt-12 overflow-hidden sm:mx-12 lg:mx-20" aria-labelledby="home-tools-heading">
       <div class="relative rounded-3xl bg-gold p-8 sm:p-10 lg:p-12">
         <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold/20 blur-3xl opacity-50"></div>
         <div class="absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-gold/10 blur-2xl opacity-40"></div>
@@ -195,41 +195,31 @@ useHead({
             <p class="mt-4 text-lg leading-relaxed text-[#2B2118]">{{ t('tools_intro') }}</p>
           </header>
 
-          <div class="mt-10 grid gap-6 xl:grid-cols-3 xl:gap-8">
-            <RouterLink 
-              to="/recipes" 
-              class="group xl:col-span-2 flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+          <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <RouterLink
+              to="/hydration-calculator"
+              class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
-                <div class="flex items-start justify-between">
-                  <div class="flex-1">
-                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">📖 {{ t('recipes_badge') }}</span>
-                    <h3 class="mt-4 text-3xl font-bold text-gray_dark sm:text-4xl">{{ t('recipes_card_title') }}</h3>
-                    <p class="mt-4 flex-1 text-lg text-gray_dark">{{ t('recipes_card_text') }}</p>
-                  </div>
-                  <div class="ml-6 hidden flex-shrink-0 text-6xl sm:block opacity-20 group-hover:opacity-30 transition-opacity">📖</div>
-                </div>
+                <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">💧 {{ t('calculator_badge') }}</span>
+                <h3 class="mt-5 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('hydration_card_title') }}</h3>
+                <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('hydration_card_text') }}</p>
                 <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
-                  {{ t('recipes_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  {{ t('hydration_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
               <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </RouterLink>
 
-            <RouterLink 
-              to="/pizza-calculator" 
-              class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark hover:-translate-y-1"
+            <RouterLink
+              to="/pizza-calculator"
+              class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
-              <div class="relative flex h-full flex-col p-8 sm:p-10">
-                <div class="absolute -right-16 -top-16 text-7xl opacity-5 group-hover:opacity-10 transition-opacity">🍕</div>
-                <div class="flex items-start justify-between">
-                  <div class="flex-1">
-                    <span class="inline-block rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
-                    <h3 class="mt-4 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
-                    <p class="mt-4 flex-1 text-base text-gray_dark">{{ t('pizza_card_text') }}</p>
-                  </div>
-                </div>
-                <span class="mt-6 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
+              <div class="flex h-full flex-col p-8 sm:p-10">
+                <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
+                <h3 class="mt-5 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
+                <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('pizza_card_text') }}</p>
+                <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
@@ -237,6 +227,22 @@ useHead({
             </RouterLink>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="mx-6 mb-12 mt-8 rounded-3xl bg-gray/50 p-8 sm:mx-12 sm:p-10 lg:mx-20" aria-labelledby="home-recipes-heading">
+      <div class="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-gray_dark">{{ t('recipes_badge') }}</p>
+          <h2 id="home-recipes-heading" class="mt-2 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('recipes_card_title') }}</h2>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('recipes_card_text') }}</p>
+        </div>
+        <RouterLink
+          to="/recipes"
+          class="group inline-flex w-fit items-center gap-2 rounded-xl bg-white px-5 py-4 font-semibold text-gray_dark shadow-sm transition-all hover:gap-3 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
+        >
+          {{ t('recipes_card_link') }} <span class="transition-transform group-hover:translate-x-1">→</span>
+        </RouterLink>
       </div>
     </section>
 
@@ -267,14 +273,17 @@ en:
   homemade_bakes_alt: Homemade bakes made with Just Bread
   app_home_screen_alt: Just Bread app home screen
   recipe_image_alt: A recipe from the Just Bread app
-  tools_eyebrow: Recipes and baking tools
-  tools_title: Recipes and calculators for home baking
-  tools_intro: Browse recipes for homemade bread, rolls, and pizza, or calculate the ingredients for Neapolitan pizza dough.
+  tools_eyebrow: Baking calculators
+  tools_title: Calculators for home baking
+  tools_intro: Calculate the hydration of your dough or the ingredients for Neapolitan pizza.
   recipes_badge: Recipes
   calculator_badge: Calculator
   recipes_card_title: Homemade baking recipes
   recipes_card_text: Explore the recipe list and find a tried-and-tested recipe for bread, rolls, or pizza.
   recipes_card_link: Browse all recipes
+  hydration_card_title: Dough hydration calculator
+  hydration_card_text: Calculate your dough's hydration and find the right ratio of water to flour.
+  hydration_card_link: Open the hydration calculator
   pizza_card_title: Neapolitan pizza dough calculator
   pizza_card_text: Calculate the flour, water, salt, and yeast for your pizza dough.
   pizza_card_link: Open the pizza calculator
@@ -334,14 +343,17 @@ pl:
   homemade_bakes_alt: Domowe wypieki przygotowane z Just Bread
   app_home_screen_alt: Ekran główny aplikacji Just Bread
   recipe_image_alt: Przepis z aplikacji Just Bread
-  tools_eyebrow: Przepisy i narzędzia do pieczenia
-  tools_title: Przepisy i kalkulatory do domowego pieczenia
-  tools_intro: Przejrzyj listę przepisów na domowe pieczywo lub oblicz składniki na ciasto do pizzy neapolitańskiej.
+  tools_eyebrow: Kalkulatory do pieczenia
+  tools_title: Kalkulatory do domowego pieczenia
+  tools_intro: Oblicz hydratację ciasta lub składniki na pizzę neapolitańską.
   recipes_badge: Przepisy
   calculator_badge: Kalkulator
   recipes_card_title: Przepisy na domowe wypieki
   recipes_card_text: Znajdź sprawdzony przepis na chleb, bułki lub pizzę na liście przepisów Just Bread.
   recipes_card_link: Zobacz listę przepisów
+  hydration_card_title: Kalkulator hydratacji ciasta
+  hydration_card_text: Oblicz hydratację ciasta i dobierz odpowiednią proporcję wody do mąki.
+  hydration_card_link: Otwórz kalkulator hydratacji
   pizza_card_title: Kalkulator ciasta na pizzę neapolitańską
   pizza_card_text: Oblicz ilość mąki, wody, soli i drożdży potrzebnych do przygotowania ciasta na pizzę.
   pizza_card_link: Otwórz kalkulator pizzy
