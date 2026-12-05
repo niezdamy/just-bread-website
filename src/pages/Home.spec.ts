@@ -27,6 +27,26 @@ function mountHome(locale: "en" | "pl" = "pl") {
 }
 
 describe("Home", () => {
+  it("shows the app home screen beside the final app introduction", () => {
+    const wrapper = mountHome();
+    const appSection = wrapper.get('section[aria-labelledby="home-app-heading"]');
+
+    expect(appSection.get("#home-app-heading").text()).toContain("Just Bread to aplikacja stworzona");
+    expect(appSection.find('img[alt="Ekran główny aplikacji Just Bread"]').exists()).toBe(true);
+    expect(appSection.text()).toContain("Ekran główny aplikacji");
+  });
+
+  it("uses mobile-specific alignment and hides the bread banner until the desktop breakpoint", () => {
+    const wrapper = mountHome();
+    const heroButtons = wrapper.findAll("download-buttons-stub")[0];
+    const banner = wrapper.get('img[alt="Domowy chleb na zakwasie"]');
+    const finalButtons = wrapper.get('section[aria-labelledby="home-app-heading"] download-buttons-stub');
+
+    expect(heroButtons.classes()).toEqual(expect.arrayContaining(["justify-center", "sm:justify-start"]));
+    expect(banner.classes()).toEqual(expect.arrayContaining(["hidden", "sm:block"]));
+    expect(finalButtons.element.parentElement?.classList.contains("justify-center")).toBe(true);
+  });
+
   it("shows two calculator tiles and a separate recipe link in Polish", () => {
     const wrapper = mountHome();
     const calculators = wrapper.get('section[aria-labelledby="home-tools-heading"]');

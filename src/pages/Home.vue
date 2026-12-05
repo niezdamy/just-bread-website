@@ -50,12 +50,12 @@ useHead({
       <div class="w-full text-center sm:ml-8 sm:w-auto sm:text-left">
         <img class="mx-auto h-20 w-auto sm:mx-0 sm:h-24" src="../assets/Logo_Just_Bread.svg" alt="Just Bread" width="238" height="104" />
         <h1 class="mb-4 mt-4 text-2xl font-bold sm:text-3xl">{{ t('welcome') }}</h1>
-        <download-buttons></download-buttons>
+        <download-buttons class="justify-center sm:justify-start"></download-buttons>
       </div>
       <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
     </div>
 
-    <img class="h-auto w-full" src="../assets/home_2.png" :alt="t('sourdough_bread_alt')" width="1360" height="440" loading="lazy" />
+    <img class="hidden h-auto w-full sm:block" src="../assets/home_2.png" :alt="t('sourdough_bread_alt')" width="1360" height="440" loading="lazy" />
 
     <!-- Main Content Grid -->
     <div class="flex flex-col gap-8 px-4 py-8 sm:gap-12 sm:flex-row sm:px-6 sm:py-16">
@@ -158,20 +158,24 @@ useHead({
     </div>
 
     <!-- Final CTA -->
-    <div class="flex flex-col items-center gap-6 px-4 py-12 text-center sm:px-6 sm:py-16">
-      <p class="whitespace-pre-wrap text-3xl font-bold sm:text-4xl">{{ t('modal6_text_1') }}</p>
-      <p class="text-2xl sm:text-3xl">{{ t('modal6_text_2') }}</p>
-      <p class="text-2xl sm:text-3xl">{{ t('modal6_text_3') }}</p>
-      <download-buttons></download-buttons>
-    </div>
-
-    <!-- Phone Screens Row -->
-    <div class="flex flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12 sm:flex-row">
-      <div class="flex flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
-        <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_6_description') }}</p>
+    <section
+      class="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)_minmax(112px,0.5fr)] items-center gap-3 px-4 py-8 text-center sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 sm:px-6 sm:py-16"
+      aria-labelledby="home-app-heading"
+    >
+      <div class="flex min-w-0 flex-col items-center gap-2 sm:gap-4">
+        <h2 id="home-app-heading" class="whitespace-pre-wrap text-[13px] font-bold leading-tight sm:text-3xl sm:leading-normal lg:text-4xl">{{ t('modal6_text_1') }}</h2>
+        <p class="text-[0.65rem] sm:text-lg lg:text-xl">{{ t('modal6_text_2') }}</p>
+        <p class="text-[0.65rem] sm:text-lg lg:text-xl">{{ t('modal6_text_3') }}</p>
+        <div class="flex h-11 w-full justify-center sm:h-14">
+          <download-buttons class="scale-75 sm:scale-100"></download-buttons>
+        </div>
       </div>
-    </div>
+
+      <div class="flex min-w-0 flex-col items-center gap-2 rounded-2xl bg-gray p-2 sm:gap-4 sm:rounded-3xl sm:p-8">
+        <img class="h-auto max-h-44 w-auto sm:max-h-96" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
+        <p class="text-center text-xs font-semibold sm:text-xl">{{ t('phone_screen_6_description') }}</p>
+      </div>
+    </section>
 
     <!-- Recipe Gallery -->
     <div class="overflow-x-auto px-2 py-8 sm:px-6">
