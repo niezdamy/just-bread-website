@@ -131,10 +131,10 @@ useHead({
     </div>
 
     <!-- Features Section -->
-    <div class="mt-6 flex flex-col gap-6 px-4 py-8 sm:mt-12 sm:flex-row sm:gap-8 sm:px-6 sm:py-12">
-      <img class="h-auto w-full max-w-sm sm:w-auto" src="../assets/home_6.png" :alt="t('homemade_bakes_alt')" width="555" height="416" loading="lazy" />
+    <div class="mt-6 grid gap-6 px-4 py-8 sm:mt-12 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:py-12">
+      <img class="h-auto w-full rounded-2xl object-cover sm:h-full sm:rounded-3xl" src="../assets/home_6.png" :alt="t('homemade_bakes_alt')" width="555" height="416" loading="lazy" />
 
-      <div class="flex flex-col gap-6 rounded-2xl bg-gold p-6 sm:rounded-3xl sm:p-10">
+      <div class="flex flex-col justify-center gap-6 rounded-2xl bg-gold p-6 text-center sm:rounded-3xl sm:p-10">
         <div>
           <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_1') }}</p>
           <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_2') }}</p>
