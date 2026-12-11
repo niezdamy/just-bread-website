@@ -22,5 +22,7 @@ export const routes = [
   })),
   { path: "/faq", component: FaqPage },
   { path: "/privacy", component: PrivacyPage },
+  // Legacy URL used by the App Store and Google Play listings.
+  { path: "/privacy-policy", redirect: "/privacy" },
   { path: "/contact", component: ContactPage },
 ];
