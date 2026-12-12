@@ -53,8 +53,7 @@ useHead({
           {{ t("title") }}
         </h1>
         <p class="mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">{{ t("lead") }}</p>
-        <p class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-sm text-white/90">
-          <span aria-hidden="true">✦</span>
+        <p class="mt-8 text-sm font-semibold uppercase tracking-widest text-white/90">
           {{ t("recipe_count", { count: recipes.length }) }}
         </p>
       </div>

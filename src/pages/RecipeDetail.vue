@@ -145,7 +145,7 @@ useHead(() => ({
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold font-semibold text-[#302313]">{{ index + 1 }}</span>
                 <div class="min-w-0 border-b border-[#eee7dd] pb-6">
                   <h3 class="text-lg font-semibold">{{ step.title[language] }}</h3>
-                  <p class="mt-2 inline-flex rounded-full bg-[#faf2e4] px-3 py-1 text-sm font-semibold text-[#80571f]">
+                  <p class="mt-2 text-sm font-semibold text-[#80571f]">
                     {{ step.waitTime[language] ? `${t("waiting_time")}: ${step.waitTime[language]}` : t("no_wait") }}
                   </p>
                   <p class="mt-3 whitespace-pre-line leading-relaxed text-[#51473e]">{{ step.text[language] }}</p>
