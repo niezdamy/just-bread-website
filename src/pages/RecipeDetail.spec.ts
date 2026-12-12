@@ -1,10 +1,12 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { createHead } from "@unhead/vue/client";
+import { createHead as createServerHead, renderSSRHead } from "@unhead/vue/server";
+import type { Plugin } from "vue";
 import { describe, expect, it } from "vitest";
 import { createI18n } from "vue-i18n";
 import RecipeDetail from "./RecipeDetail.vue";
 
-function mountRecipeDetail() {
+function mountRecipeDetail(head: Plugin = createHead()) {
   const i18n = createI18n({
     legacy: false,
     locale: "pl",
@@ -14,7 +16,7 @@ function mountRecipeDetail() {
   return mount(RecipeDetail, {
     props: { recipeId: 5 },
     global: {
-      plugins: [i18n, createHead()],
+      plugins: [i18n, head],
       stubs: {
         NavigationBar: true,
         RouterLink: true,
@@ -24,6 +26,24 @@ function mountRecipeDetail() {
 }
 
 describe("RecipeDetail", () => {
+  it("publishes schema.org Recipe data and step anchors for search engines", async () => {
+    const head = createServerHead();
+    const wrapper = mountRecipeDetail(head);
+
+    const { headTags } = await renderSSRHead(head);
+    const json = headTags.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)?.[1];
+    const data = JSON.parse(json ?? "{}");
+
+    expect(data["@type"]).toBe("Recipe");
+    expect(data.url).toBe("https://justbread.app/recipes/5");
+    expect(data.image[0]).toMatch(/^https:\/\/justbread\.app\//);
+    expect(data.recipeInstructions.length).toBeGreaterThan(0);
+    for (const step of data.recipeInstructions) {
+      const anchor = step.url.split("#")[1];
+      expect(wrapper.find(`#${anchor}`).exists()).toBe(true);
+    }
+  });
+
   it("opens a full-size photo preview and closes it with Escape", async () => {
     const wrapper = mountRecipeDetail();
     const photoButton = wrapper.get('button[aria-label="Powiększ zdjęcie 1"]');
