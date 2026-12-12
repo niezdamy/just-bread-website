@@ -47,6 +47,16 @@ describe("Home", () => {
     expect(finalButtons.element.parentElement?.classList.contains("justify-center")).toBe(true);
   });
 
+  it("stacks the final app introduction on mobile without shrinking text or store badges", () => {
+    const wrapper = mountHome();
+    const appSection = wrapper.get('section[aria-labelledby="home-app-heading"]');
+    const finalButtons = appSection.get("download-buttons-stub");
+
+    expect(appSection.classes()).toEqual(expect.arrayContaining(["grid-cols-1"]));
+    expect(appSection.html()).not.toMatch(/text-\[|text-xs|scale-75/);
+    expect(finalButtons.classes()).not.toContain("scale-75");
+  });
+
   it("shows two calculator tiles and a separate recipe link in Polish", () => {
     const wrapper = mountHome();
     const calculators = wrapper.get('section[aria-labelledby="home-tools-heading"]');

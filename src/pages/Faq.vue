@@ -128,7 +128,7 @@ useHead({
   gap: 0.7rem;
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -296,7 +296,7 @@ useHead({
   padding-top: 0.3rem;
   color: var(--muted);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.15em;
 }
 
@@ -320,7 +320,7 @@ useHead({
   align-items: center;
   gap: 0.5rem;
   color: var(--brown);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration-color: #d9a93a;
   text-underline-offset: 4px;
 }
