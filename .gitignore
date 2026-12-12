@@ -18,6 +18,9 @@ vite.config.ts.timestamp-*
 .env.local
 .env.*.local
 
+# Claude Code local settings
+.claude/settings.local.json
+
 ### macOS
 # Finder metadata
 .DS_Store
