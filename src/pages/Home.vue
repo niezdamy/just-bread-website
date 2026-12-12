@@ -49,7 +49,7 @@ useHead({
     <div class="flex flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row sm:gap-12 sm:px-6 sm:py-16">
       <div class="w-full text-center sm:ml-8 sm:w-auto sm:text-left">
         <img class="mx-auto h-20 w-auto sm:mx-0 sm:h-24" src="../assets/Logo_Just_Bread.svg" alt="Just Bread" width="238" height="104" />
-        <h1 class="mb-4 mt-4 text-2xl font-bold sm:text-3xl">{{ t('welcome') }}</h1>
+        <h1 class="mb-4 mt-4 text-2xl font-semibold sm:text-3xl">{{ t('welcome') }}</h1>
         <download-buttons class="justify-center sm:justify-start"></download-buttons>
       </div>
       <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
@@ -87,7 +87,7 @@ useHead({
 
       <!-- Right Column -->
       <div class="flex flex-col gap-6 sm:gap-8">
-        <h2 class="text-3xl font-bold sm:text-5xl whitespace-pre-wrap">{{ t('text_1') }}</h2>
+        <h2 class="text-3xl font-semibold sm:text-5xl whitespace-pre-wrap">{{ t('text_1') }}</h2>
         <p class="text-xl sm:text-2xl whitespace-pre-wrap">{{ t('text_2') }}</p>
 
         <img class="h-auto w-full max-w-md" src="../assets/home_4.png" :alt="t('home_baking_alt')" width="555" height="350" loading="lazy" />
@@ -103,7 +103,7 @@ useHead({
     <!-- CTA Section -->
     <section class="mx-4 flex flex-col items-center justify-center gap-6 rounded-2xl bg-white px-6 py-12 text-center sm:mx-6 sm:rounded-3xl sm:py-20" :aria-label="t('baking_section_alt')">
       <p class="text-lg font-semibold sm:text-xl">{{ t('modal7_text_1') }}</p>
-      <p class="text-3xl font-bold sm:text-4xl">{{ t('modal7_text_2') }}</p>
+      <p class="text-3xl font-semibold sm:text-4xl">{{ t('modal7_text_2') }}</p>
       <download-buttons></download-buttons>
     </section>
 
@@ -127,7 +127,7 @@ useHead({
 
     <!-- Main Headline -->
     <div class="mt-6 px-4 text-center sm:mt-12 sm:px-6">
-      <p class="whitespace-pre-wrap text-3xl font-bold text-gray_dark sm:text-5xl">{{ t('modal3_text') }}</p>
+      <p class="whitespace-pre-wrap text-3xl font-semibold text-gray_dark sm:text-5xl">{{ t('modal3_text') }}</p>
     </div>
 
     <!-- Features Section -->
@@ -136,17 +136,17 @@ useHead({
 
       <div class="flex flex-col justify-center gap-6 rounded-2xl bg-gold p-6 text-center sm:rounded-3xl sm:p-10">
         <div>
-          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_1') }}</p>
+          <p class="text-2xl font-semibold sm:text-3xl">{{ t('modal4_text_1') }}</p>
           <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_2') }}</p>
         </div>
 
         <div>
-          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_3') }}</p>
+          <p class="text-2xl font-semibold sm:text-3xl">{{ t('modal4_text_3') }}</p>
           <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_4') }}</p>
         </div>
 
         <div>
-          <p class="text-2xl font-bold sm:text-3xl">{{ t('modal4_text_5') }}</p>
+          <p class="text-2xl font-semibold sm:text-3xl">{{ t('modal4_text_5') }}</p>
           <p class="mt-1 text-base sm:text-lg">{{ t('modal4_text_6') }}</p>
         </div>
       </div>
@@ -159,21 +159,21 @@ useHead({
 
     <!-- Final CTA -->
     <section
-      class="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)_minmax(112px,0.5fr)] items-center gap-3 px-4 py-8 text-center sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 sm:px-6 sm:py-16"
+      class="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 px-4 py-12 text-center sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 sm:px-6 sm:py-16"
       aria-labelledby="home-app-heading"
     >
-      <div class="flex min-w-0 flex-col items-center gap-2 sm:gap-4">
-        <h2 id="home-app-heading" class="whitespace-pre-wrap text-[13px] font-bold leading-tight sm:text-3xl sm:leading-normal lg:text-4xl">{{ t('modal6_text_1') }}</h2>
-        <p class="text-[0.65rem] sm:text-lg lg:text-xl">{{ t('modal6_text_2') }}</p>
-        <p class="text-[0.65rem] sm:text-lg lg:text-xl">{{ t('modal6_text_3') }}</p>
-        <div class="flex h-11 w-full justify-center sm:h-14">
-          <download-buttons class="scale-75 sm:scale-100"></download-buttons>
+      <div class="flex min-w-0 flex-col items-center gap-4">
+        <h2 id="home-app-heading" class="whitespace-pre-wrap text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl">{{ t('modal6_text_1') }}</h2>
+        <p class="text-lg lg:text-xl">{{ t('modal6_text_2') }}</p>
+        <p class="text-lg lg:text-xl">{{ t('modal6_text_3') }}</p>
+        <div class="flex w-full justify-center">
+          <download-buttons></download-buttons>
         </div>
       </div>
 
-      <div class="flex min-w-0 flex-col items-center gap-2 rounded-2xl bg-gray p-2 sm:gap-4 sm:rounded-3xl sm:p-8">
-        <img class="h-auto max-h-44 w-auto sm:max-h-96" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
-        <p class="text-center text-xs font-semibold sm:text-xl">{{ t('phone_screen_6_description') }}</p>
+      <div class="mx-auto flex min-w-0 flex-col items-center gap-4 rounded-2xl bg-gray p-6 sm:rounded-3xl sm:p-8">
+        <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_phone_6.png" :alt="t('app_home_screen_alt')" width="330" height="670" loading="lazy" />
+        <p class="text-center text-lg font-semibold sm:text-xl">{{ t('phone_screen_6_description') }}</p>
       </div>
     </section>
 
@@ -195,7 +195,7 @@ useHead({
         <div class="relative z-10">
           <header class="max-w-2xl">
             <p class="text-sm font-semibold uppercase tracking-widest text-[#2B2118]">{{ t('tools_eyebrow') }}</p>
-            <h2 id="home-tools-heading" class="mt-3 text-4xl font-bold text-[#2B2118] lg:text-5xl">{{ t('tools_title') }}</h2>
+            <h2 id="home-tools-heading" class="mt-3 text-4xl font-semibold text-[#2B2118] lg:text-5xl">{{ t('tools_title') }}</h2>
             <p class="mt-4 text-lg leading-relaxed text-[#2B2118]">{{ t('tools_intro') }}</p>
           </header>
 
@@ -206,7 +206,7 @@ useHead({
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
                 <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">💧 {{ t('calculator_badge') }}</span>
-                <h3 class="mt-5 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('hydration_card_title') }}</h3>
+                <h3 class="mt-5 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('hydration_card_title') }}</h3>
                 <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('hydration_card_text') }}</p>
                 <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('hydration_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
@@ -221,7 +221,7 @@ useHead({
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
                 <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
-                <h3 class="mt-5 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
+                <h3 class="mt-5 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
                 <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('pizza_card_text') }}</p>
                 <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
@@ -238,7 +238,7 @@ useHead({
       <div class="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
         <div>
           <p class="text-sm font-semibold uppercase tracking-widest text-gray_dark">{{ t('recipes_badge') }}</p>
-          <h2 id="home-recipes-heading" class="mt-2 text-2xl font-bold text-gray_dark sm:text-3xl">{{ t('recipes_card_title') }}</h2>
+          <h2 id="home-recipes-heading" class="mt-2 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('recipes_card_title') }}</h2>
           <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('recipes_card_text') }}</p>
         </div>
         <RouterLink

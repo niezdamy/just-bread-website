@@ -169,7 +169,7 @@ useHead(() => ({
   gap: 0.7rem;
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -425,7 +425,7 @@ useHead(() => ({
   margin-top: auto;
   color: var(--moss);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .topic-action span {
@@ -517,7 +517,7 @@ useHead(() => ({
 .elsewhere-links a {
   color: var(--moss);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration-color: var(--gold);
   text-underline-offset: 4px;
 }

@@ -1,38 +1,37 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 const { t } = useI18n({
   inheritLocale: true
 })
 
+const route = useRoute()
+
+const links = [
+  { to: '/', label: 'home' },
+  { to: '/pizza-calculator', label: 'pizzaCalculator' },
+  { to: '/hydration-calculator', label: 'hydrationCalculator' },
+  { to: '/hydration-guide', label: 'hydrationGuide' },
+  { to: '/recipes', label: 'recipes', matchChildren: true },
+  { to: '/faq', label: 'faq' },
+  { to: '/contact', label: 'contact' },
+  { to: '/privacy', label: 'privacyPolicy' },
+]
+
+function isActive(link: { to: string; matchChildren?: boolean }) {
+  return link.matchChildren ? route.path.startsWith(link.to) : route.path === link.to
+}
+
 </script>
 
 <template>
   <div class="flex flex-wrap justify-center bg-white font-semibold">
-    <router-link to="/">
-      <p class="m-4 sm:m-8" :class="$route.path == '/' ? 'font-bold' : 'font-semibold'"> {{ t('home') }}</p>
-    </router-link>
-    <router-link to="/pizza-calculator">
-      <p class="m-4 sm:m-8" :class="$route.path == '/pizza-calculator' ? 'font-bold' : 'font-semibold'"> {{ t('pizzaCalculator') }}</p>
-    </router-link>
-    <router-link to="/hydration-calculator">
-      <p class="m-4 sm:m-8" :class="$route.path == '/hydration-calculator' ? 'font-bold' : 'font-semibold'"> {{ t('hydrationCalculator') }}</p>
-    </router-link>
-    <router-link to="/hydration-guide">
-      <p class="m-4 sm:m-8" :class="$route.path == '/hydration-guide' ? 'font-bold' : 'font-semibold'"> {{ t('hydrationGuide') }}</p>
-    </router-link>
-    <router-link to="/recipes">
-      <p class="m-4 sm:m-8" :class="$route.path.startsWith('/recipes') ? 'font-bold' : 'font-semibold'"> {{ t('recipes') }}</p>
-    </router-link>
-    <router-link to="/faq">
-      <p class="m-4 sm:m-8" :class="$route.path == '/faq' ? 'font-bold' : 'font-semibold'"> {{ t('faq') }}</p>
-    </router-link>
-    <router-link to="/contact">
-      <p class="m-4 sm:m-8" :class="$route.path == '/contact' ? 'font-bold' : 'font-semibold'"> {{ t('contact') }}</p>
-    </router-link>
-    <router-link to="/privacy">
-      <p class="m-4 sm:m-8" :class="$route.path == '/privacy' ? 'font-bold' : 'font-semibold'">{{ t('privacyPolicy') }}
-      </p>
+    <router-link v-for="link in links" :key="link.to" :to="link.to" :aria-current="isActive(link) ? 'page' : undefined">
+      <p
+        class="m-4 decoration-gold decoration-2 underline-offset-8 sm:m-8"
+        :class="{ underline: isActive(link) }"
+      >{{ t(link.label) }}</p>
     </router-link>
     <a href="https://www.instagram.com/justbreadapp/" :aria-label="t('instagram')"><img class="m-8" src="../assets/instagram.svg" alt="" width="22" height="22" loading="lazy" /></a>
   </div>

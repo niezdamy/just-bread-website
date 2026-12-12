@@ -118,7 +118,7 @@ onUnmounted(() => {
   margin: 0;
   color: #80571f;
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -157,7 +157,7 @@ onUnmounted(() => {
   border-radius: 0;
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
 }
