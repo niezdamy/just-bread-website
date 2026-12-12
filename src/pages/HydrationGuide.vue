@@ -104,9 +104,7 @@ useHead({
 
 <template>
   <main class="min-h-screen bg-whtite_gray text-gray_dark">
-    <header class="relative overflow-hidden bg-gradient-to-br from-gold to-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
-      <div class="absolute -right-20 top-0 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
-      <div class="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+    <header class="relative overflow-hidden bg-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
       <div class="relative z-10">
         <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
         <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">Hydratacja ciasta – co to jest?</h1>
@@ -115,13 +113,13 @@ useHead({
     </header>
 
     <article class="mx-auto max-w-3xl space-y-14 px-6 py-12 sm:py-16">
-      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+      <section class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 class="text-2xl font-semibold text-gray_dark">Czym jest hydratacja ciasta?</h2>
         <p class="mt-4 leading-relaxed text-gray_dark">Hydratacja określa, ile wody przypada na 100 g mąki. Ciasto o hydratacji 70% zawiera 70 g wody na każde 100 g mąki. To procent piekarski: mąka zawsze stanowi 100%, a woda jest liczona względem jej masy.</p>
         <p class="mt-4 leading-relaxed text-gray_dark">Przy 500 g mąki i hydratacji 70% potrzebujesz 350 g wody. Wyższa wartość zwykle daje bardziej miękki, otwarty miękisz, ale ciasto staje się luźniejsze i wymaga lepszej techniki składania oraz formowania.</p>
       </section>
 
-      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+      <section class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 class="text-2xl font-semibold text-gray_dark">Jak obliczyć hydratację?</h2>
         <p class="mt-4 leading-relaxed text-gray_dark">Podziel masę całej wody przez masę całej mąki, a następnie pomnóż wynik przez 100. Do obu wartości wlicz składniki znajdujące się w zakwasie.</p>
         <p class="mt-6 p-4 bg-gold/5 border-l-4 border-gold rounded-r-lg font-semibold text-gray_dark">hydratacja = (cała woda / cała mąka) x 100%</p>
@@ -133,7 +131,7 @@ useHead({
         <div class="mt-6">
           <div class="overflow-x-auto border border-gold/20 rounded-lg shadow-lg hover:shadow-xl transition-all duration-500 hover:border-gold/40">
             <table class="w-full border-collapse text-left">
-              <thead class="bg-gradient-to-r from-gold/10 to-gold/5 border-b border-gold/20">
+              <thead class="bg-gold/10 border-b border-gold/20">
                 <tr>
                   <th class="py-4 px-5 font-semibold text-gray_dark uppercase tracking-wide text-sm">Zdjęcie</th>
                   <th class="py-4 px-5 font-semibold text-gray_dark uppercase tracking-wide text-sm">Wypiek</th>
@@ -188,20 +186,18 @@ useHead({
         </div>
       </section>
 
-      <section class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+      <section class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 class="text-2xl font-semibold text-gray_dark">Od czego zacząć?</h2>
         <p class="mt-4 leading-relaxed text-gray_dark">Jeśli dopiero zaczynasz, wybierz hydratację 65% dla wypieków drożdżowych albo 70% dla chleba na zakwasie. Zmieniaj ją małymi krokami, po 2–3 punkty procentowe. Rodzaj i świeżość mąki oraz sposób prowadzenia ciasta wpływają na to, ile wody rzeczywiście wchłonie.</p>
       </section>
 
-      <aside class="relative overflow-hidden p-6 sm:p-8 bg-gradient-to-br from-gold/5 to-gold/10 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
-        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+      <aside class="relative overflow-hidden p-6 sm:p-8 bg-gold/5 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <div class="relative z-10">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-semibold text-gray_dark">Oblicz składniki</h2>
-            <span class="text-4xl opacity-20">📊</span>
           </div>
           <p class="mt-2 leading-relaxed text-gray_dark">Kalkulator hydratacji uwzględnia wodę i mąkę zawarte w zakwasie, a następnie podaje dokładne ilości składników do dodania.</p>
-          <router-link class="mt-4 inline-block rounded bg-gradient-to-r from-gold to-gold/80 px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-calculator">Przejdź do kalkulatora hydratacji</router-link>
+          <router-link class="mt-4 inline-block rounded bg-gold px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-calculator">Przejdź do kalkulatora hydratacji</router-link>
         </div>
       </aside>
     </article>

@@ -109,9 +109,7 @@ function resetCalculator() {
 
 <template>
   <main class="min-h-screen bg-whtite_gray text-gray_dark">
-    <header class="relative overflow-hidden bg-gradient-to-br from-gold to-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
-      <div class="absolute -right-20 top-0 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
-      <div class="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+    <header class="relative overflow-hidden bg-gold px-6 py-16 text-center text-[#2B2118] sm:py-24">
       <div class="relative z-10">
         <p class="text-sm font-semibold uppercase tracking-widest">Just Bread</p>
         <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{{ t("title") }}</h1>
@@ -121,18 +119,17 @@ function resetCalculator() {
 
     <section class="mx-auto grid max-w-5xl gap-8 px-6 py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:py-16">
       <form class="group/form relative min-w-0 border border-gold/20 bg-white p-6 shadow-lg sm:p-8 transition-all duration-500 hover:shadow-xl hover:border-gold/40" @submit.prevent>
-        <div class="absolute -top-6 -left-6 h-32 w-32 rounded-full bg-gold/5 blur-2xl group-hover/form:bg-gold/10 transition-all duration-500" aria-hidden="true"></div>
         <h2 class="relative text-2xl font-semibold text-gray_dark">{{ t("settings") }}</h2>
 
         <div class="mt-7 space-y-6">
           <fieldset class="group/fieldset">
             <legend class="font-semibold text-gray_dark text-sm uppercase tracking-wide mb-3">{{ t("bake_type") }}</legend>
             <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gradient-to-br has-[:checked]:from-gold/10 has-[:checked]:to-gold/5 has-[:checked]:shadow-md">
+              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:checked]:shadow-md">
                 <input v-model="bakeType" class="sr-only" type="radio" value="sourdough" />
                 <span class="relative">{{ t("sourdough") }}</span>
               </label>
-              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gradient-to-br has-[:checked]:from-gold/10 has-[:checked]:to-gold/5 has-[:checked]:shadow-md">
+              <label class="cursor-pointer relative group/radio border-2 border-gold/30 p-4 text-center font-medium transition-all duration-300 hover:border-gold/60 has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:checked]:shadow-md">
                 <input v-model="bakeType" class="sr-only" type="radio" value="yeast" />
                 <span class="relative">{{ t("yeast") }}</span>
               </label>
@@ -172,7 +169,7 @@ function resetCalculator() {
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <button class="bg-gradient-to-r from-gold to-gold/80 px-6 py-3 font-semibold text-[#2B2118] hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300" type="button" @click="resetCalculator">
+          <button class="bg-gold px-6 py-3 font-semibold text-[#2B2118] hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300" type="button" @click="resetCalculator">
             {{ t("reset") }}
           </button>
           <button v-if="bakeType === 'sourdough'" class="border-2 border-gold/30 px-6 py-3 font-semibold text-gray_dark hover:border-gold/60 hover:bg-gold/5 transition-all duration-300" data-testid="sourdough-settings-toggle" type="button" :aria-expanded="showSourdoughSettings" @click="showSourdoughSettings = !showSourdoughSettings">
@@ -192,12 +189,10 @@ function resetCalculator() {
         </section>
       </form>
 
-      <section class="relative overflow-hidden rounded-lg min-w-0 bg-gradient-to-br from-gold/5 to-gold/10 p-6 shadow-lg sm:p-8 border border-gold/20 transition-all duration-500 hover:shadow-xl hover:border-gold/40" aria-live="polite" aria-labelledby="recipe-title">
-        <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+      <section class="relative overflow-hidden rounded-lg min-w-0 bg-gold/5 p-6 shadow-lg sm:p-8 border border-gold/20 transition-all duration-500 hover:shadow-xl hover:border-gold/40" aria-live="polite" aria-labelledby="recipe-title">
         <div class="relative z-10">
           <div class="flex items-baseline justify-between mb-2">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray_dark">{{ t(bakeType) }}</p>
-            <span class="text-5xl opacity-20">🍞</span>
           </div>
           <h2 id="recipe-title" class="text-2xl font-semibold text-gray_dark">{{ t("ingredients") }}</h2>
           <p class="mt-3 text-sm font-medium text-gray_dark">{{ t("recipe_for", { flour: formatWeight(flour), hydration }) }}</p>
@@ -237,19 +232,19 @@ function resetCalculator() {
           <aside class="mt-8 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg">
             <h3 class="font-semibold text-gray_dark">{{ t("guide_title") }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-gray_dark">{{ t("guide_summary") }}</p>
-            <router-link class="mt-4 inline-block rounded bg-gradient-to-r from-gold to-gold/80 px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-guide">{{ t("guide_link") }}</router-link>
+            <router-link class="mt-4 inline-block rounded bg-gold px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-guide">{{ t("guide_link") }}</router-link>
           </aside>
         </div>
       </section>
     </section>
 
     <article class="mx-auto max-w-3xl space-y-14 px-6 pb-12 sm:pb-16">
-      <section aria-labelledby="calculator-method-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+      <section aria-labelledby="calculator-method-heading" class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="calculator-method-heading" class="text-2xl font-semibold text-gray_dark">{{ t("method_title") }}</h2>
         <p class="mt-4 leading-relaxed text-gray_dark">{{ t("method_text") }}</p>
       </section>
 
-      <section aria-labelledby="hydration-calculator-faq-heading" class="group/article p-6 sm:p-8 bg-gradient-to-br from-white to-gray/30 border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
+      <section aria-labelledby="hydration-calculator-faq-heading" class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="hydration-calculator-faq-heading" class="text-2xl font-semibold text-gray_dark">{{ t("faq_title") }}</h2>
         <div class="mt-5 divide-y divide-gold/20">
           <section v-for="item in ['formula', 'starter', 'percentage']" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">

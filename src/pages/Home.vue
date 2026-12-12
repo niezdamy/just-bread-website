@@ -189,8 +189,6 @@ useHead({
 
     <section class="relative mx-6 mt-12 overflow-hidden sm:mx-12 lg:mx-20" aria-labelledby="home-tools-heading">
       <div class="relative rounded-3xl bg-gold p-8 sm:p-10 lg:p-12">
-        <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold/20 blur-3xl opacity-50"></div>
-        <div class="absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-gold/10 blur-2xl opacity-40"></div>
 
         <div class="relative z-10">
           <header class="max-w-2xl">
@@ -205,14 +203,14 @@ useHead({
               class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
-                <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">💧 {{ t('calculator_badge') }}</span>
+                <span class="text-sm font-semibold uppercase tracking-widest text-gray_dark">{{ t('calculator_badge') }}</span>
                 <h3 class="mt-5 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('hydration_card_title') }}</h3>
                 <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('hydration_card_text') }}</p>
                 <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('hydration_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
-              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div class="h-1 w-full bg-gold opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </RouterLink>
 
             <RouterLink
@@ -220,14 +218,14 @@ useHead({
               class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
-                <span class="inline-block w-fit rounded-full bg-gold/20 px-3 py-1 text-sm font-semibold text-gray_dark">🍕 {{ t('calculator_badge') }}</span>
+                <span class="text-sm font-semibold uppercase tracking-widest text-gray_dark">{{ t('calculator_badge') }}</span>
                 <h3 class="mt-5 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('pizza_card_title') }}</h3>
                 <p class="mt-4 flex-1 text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('pizza_card_text') }}</p>
                 <span class="mt-8 inline-flex items-center gap-1 font-semibold text-gray_dark transition-all group-hover:gap-2">
                   {{ t('pizza_card_link') }} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
-              <div class="h-1 w-full bg-gradient-to-r from-gold via-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div class="h-1 w-full bg-gold opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </RouterLink>
           </div>
         </div>
