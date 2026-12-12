@@ -1,21 +1,20 @@
 
 <script setup lang="ts">
-import { useHead } from "@unhead/vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { getAnalyticsConsent, setAnalyticsConsent, type AnalyticsConsent } from "../analytics";
 import NavigationBar from "../components/NavigationBar.vue";
-import { canonicalUrl } from "../seo";
+import { useSeo } from "../composables/useSeo";
 
 const { t } = useI18n({ inheritLocale: true });
 const analyticsConsent = ref<AnalyticsConsent | null>(getAnalyticsConsent());
 
-useHead({
-  title: "Polityka prywatności | Just Bread",
-  meta: [{ name: "description", content: "Polityka prywatności aplikacji i strony internetowej Just Bread." }],
-  link: [{ rel: "canonical", href: canonicalUrl("/privacy") }],
-});
+useSeo(() => ({
+  path: "/privacy",
+  title: `${t("meta_title")} | Just Bread`,
+  description: t("meta_description"),
+}));
 
 function updateAnalyticsConsent(value: AnalyticsConsent) {
   setAnalyticsConsent(value);
@@ -70,6 +69,8 @@ onBeforeUnmount(() => window.removeEventListener("analytics-consent-changed", on
 
 <i18n lang="yaml">
 en:
+  meta_title: Privacy policy
+  meta_description: Privacy policy for the Just Bread app and website.
   title: Privacy Policy
   intro_1: This Privacy Policy explains how we process personal data when you use the Just Bread mobile app or this website.
   intro_2: We respect your privacy. Analytics are optional and are activated only after you give your consent.
@@ -119,6 +120,8 @@ en:
   analytics_status_enabled: Analytics is enabled.
   analytics_status_disabled: Analytics is disabled.
 pl:
+  meta_title: Polityka prywatności
+  meta_description: Polityka prywatności aplikacji i strony internetowej Just Bread.
   title: Polityka prywatności
   intro_1: Ta polityka opisuje, w jaki sposób przetwarzamy dane osobowe podczas korzystania z aplikacji mobilnej i strony internetowej Just Bread.
   intro_2: Szanujemy Twoją prywatność. Analityka jest opcjonalna i uruchamia się wyłącznie po wyrażeniu zgody.

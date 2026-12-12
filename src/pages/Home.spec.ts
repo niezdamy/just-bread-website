@@ -76,9 +76,24 @@ describe("Home", () => {
     const calculators = wrapper.get('section[aria-labelledby="home-tools-heading"]');
     const recipes = wrapper.get('section[aria-labelledby="home-recipes-heading"]');
 
-    expect(calculators.get('a[href="/hydration-calculator"]').text()).toContain("Open the hydration calculator");
-    expect(calculators.get('a[href="/pizza-calculator"]').text()).toContain("Open the pizza calculator");
-    expect(calculators.find('a[href="/recipes"]').exists()).toBe(false);
-    expect(recipes.get('a[href="/recipes"]').text()).toContain("Browse all recipes");
+    expect(calculators.get('a[href="/en/hydration-calculator"]').text()).toContain("Open the hydration calculator");
+    expect(calculators.get('a[href="/en/pizza-calculator"]').text()).toContain("Open the pizza calculator");
+    expect(calculators.find('a[href="/en/recipes"]').exists()).toBe(false);
+    expect(recipes.get('a[href="/en/recipes"]').text()).toContain("Browse all recipes");
+  });
+
+  it("keeps the welcome headline and extends it with what the app offers", () => {
+    const heading = mountHome().get("h1");
+
+    expect(heading.text()).toContain("Zdrowy i pyszny chleb");
+    expect(heading.text()).toContain("Przepisy na domowe pieczywo i kalkulatory ciasta w jednej aplikacji");
+  });
+
+  it("links popular recipes from the home page in the page language", () => {
+    const polish = mountHome().get('section[aria-labelledby="home-recipes-heading"]');
+    const english = mountHome("en").get('section[aria-labelledby="home-recipes-heading"]');
+
+    expect(polish.get('a[href="/recipes/3"]').text()).toBe("Szybki chleb drożdżowy");
+    expect(english.get('a[href="/en/recipes/3"]').text()).toBe("Fast yeast bread");
   });
 });

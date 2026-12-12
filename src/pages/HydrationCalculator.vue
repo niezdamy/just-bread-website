@@ -3,68 +3,51 @@ import { computed, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
+import RelatedRecipes from "../components/RelatedRecipes.vue";
+import { useLocale, useLocalePath, useSeo } from "../composables/useSeo";
 import { canonicalUrl } from "../seo";
 
 const { t } = useI18n({ inheritLocale: true });
-const pageUrl = canonicalUrl("/hydration-calculator");
+const locale = useLocale();
+const lp = useLocalePath();
+const faqItems = ["formula", "starter", "percentage"] as const;
+// Sourdough and yeast breads that put the hydration numbers into practice.
+const breadRecipeIds = [0, 1, 3];
 
-useHead({
-  title: "Kalkulator hydratacji ciasta chlebowego | Just Bread",
-  meta: [
-    { name: "description", content: "Kalkulator hydratacji ciasta chlebowego na zakwasie i drożdżach. Oblicz ilość mąki, wody, zakwasu i soli z uwzględnieniem hydratacji zakwasu." },
-    { property: "og:title", content: "Kalkulator hydratacji ciasta chlebowego | Just Bread" },
-    { property: "og:description", content: "Oblicz składniki ciasta na zakwasie lub drożdżach, z uwzględnieniem wody i mąki z zakwasu." },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: pageUrl },
-    { name: "twitter:card", content: "summary" },
-  ],
-  link: [{ rel: "canonical", href: pageUrl }],
+useSeo(() => ({
+  path: "/hydration-calculator",
+  title: `${t("meta_title")} | Just Bread`,
+  description: t("meta_description"),
+}));
+
+useHead(() => ({
   script: [{
+    key: "hydration-calculator-jsonld",
     type: "application/ld+json",
     innerHTML: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "Kalkulator hydratacji ciasta chlebowego",
-      description: "Kalkulator składników ciasta chlebowego na zakwasie i drożdżach.",
-      url: pageUrl,
+      name: t("meta_title"),
+      description: t("meta_description"),
+      url: canonicalUrl(lp("/hydration-calculator")),
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Web",
-      inLanguage: "pl",
+      inLanguage: locale.value,
     }),
   }, {
+    key: "hydration-calculator-faq-jsonld",
     type: "application/ld+json",
     innerHTML: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Jak oblicza się hydratację?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Podziel całkowitą ilość wody przez całkowitą ilość mąki i pomnóż wynik przez 100. Przy wypieku na zakwasie uwzględnij wodę i mąkę znajdujące się w zakwasie.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Dlaczego kalkulator odejmuje mąkę i wodę z zakwasu?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Zakwas składa się z mąki i wody. Jego skład jest już częścią całej receptury, więc odjęcie tych ilości zapobiega podwójnemu dodaniu składników.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Jaką hydratację wybrać?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Zacznij od około 65% dla ciasta drożdżowego lub 70% dla ciasta na zakwasie, a potem zmieniaj wartość małymi krokami zależnie od mąki, techniki i oczekiwanego efektu.",
-          },
-        },
-      ],
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: t(`faq_${item}_question`),
+        acceptedAnswer: { "@type": "Answer", text: t(`faq_${item}_answer`) },
+      })),
     }),
   }],
-});
+}));
 
 const bakeType = ref<"sourdough" | "yeast">("sourdough");
 const flour = ref(500);
@@ -232,7 +215,7 @@ function resetCalculator() {
           <aside class="mt-8 p-4 border-l-4 border-gold bg-gold/5 rounded-r-lg">
             <h3 class="font-semibold text-gray_dark">{{ t("guide_title") }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-gray_dark">{{ t("guide_summary") }}</p>
-            <router-link class="mt-4 inline-block rounded bg-gold px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" to="/hydration-guide">{{ t("guide_link") }}</router-link>
+            <router-link class="mt-4 inline-block rounded bg-gold px-4 py-2 font-semibold text-[#2B2118] transition-all duration-300 hover:scale-105 hover:shadow-md" :to="lp('/hydration-guide')">{{ t("guide_link") }}</router-link>
           </aside>
         </div>
       </section>
@@ -247,12 +230,14 @@ function resetCalculator() {
       <section aria-labelledby="hydration-calculator-faq-heading" class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="hydration-calculator-faq-heading" class="text-2xl font-semibold text-gray_dark">{{ t("faq_title") }}</h2>
         <div class="mt-5 divide-y divide-gold/20">
-          <section v-for="item in ['formula', 'starter', 'percentage']" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
+          <section v-for="item in faqItems" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
             <h3 class="font-semibold text-gray_dark">{{ t(`faq_${item}_question`) }}</h3>
             <p class="mt-2 leading-relaxed text-gray_dark">{{ t(`faq_${item}_answer`) }}</p>
           </section>
         </div>
       </section>
+
+      <RelatedRecipes :recipe-ids="breadRecipeIds" :title="t('related_recipes_title')" />
     </article>
     <NavigationBar />
   </main>
@@ -290,6 +275,9 @@ en:
   method_title: How the hydration calculator works
   method_text: Hydration is the ratio of all water to all flour, expressed as a percentage. For sourdough dough, this calculator includes the flour and water already contained in the starter before showing the ingredients to add.
   faq_title: Hydration calculator FAQ
+  meta_title: Bread dough hydration calculator
+  meta_description: Hydration calculator for sourdough and yeast bread. Work out flour, water, starter and salt, including the flour and water already in your starter.
+  related_recipes_title: Bread recipes to try
   faq_formula_question: How is hydration calculated?
   faq_formula_answer: Divide the total water by the total flour and multiply by 100. Include the water and flour in the starter when you bake with sourdough.
   faq_starter_question: Why does the calculator subtract flour and water from the starter?
@@ -327,6 +315,9 @@ pl:
   method_title: Jak działa kalkulator hydratacji?
   method_text: Hydratacja to stosunek całej wody do całej mąki, wyrażony w procentach. W cieście na zakwasie kalkulator uwzględnia mąkę i wodę zawarte już w zakwasie, zanim pokaże składniki do dodania.
   faq_title: Pytania o kalkulator hydratacji
+  meta_title: Kalkulator hydratacji ciasta chlebowego
+  meta_description: Kalkulator hydratacji ciasta chlebowego na zakwasie i drożdżach. Oblicz ilość mąki, wody, zakwasu i soli z uwzględnieniem hydratacji zakwasu.
+  related_recipes_title: Przepisy na chleb do wypróbowania
   faq_formula_question: Jak oblicza się hydratację?
   faq_formula_answer: Podziel całkowitą ilość wody przez całkowitą ilość mąki i pomnóż wynik przez 100. Przy wypieku na zakwasie uwzględnij wodę i mąkę znajdujące się w zakwasie.
   faq_starter_question: Dlaczego kalkulator odejmuje mąkę i wodę z zakwasu?

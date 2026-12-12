@@ -1,25 +1,38 @@
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from 'vue-i18n'
 import DownloadButtons from '../components/DownloadButtons.vue'
 import NavigationBar from '../components/NavigationBar.vue'
-import { canonicalUrl } from "../seo";
+import { useLocale, useLocalePath, useSeo } from "../composables/useSeo";
+import { recipes } from "../recipes";
+import { canonicalUrl, localePath } from "../seo";
 
 const { t } = useI18n({
   inheritLocale: true
 })
+const locale = useLocale()
+const lp = useLocalePath()
 
-useHead({
-  title: "Just Bread - domowe pieczenie chleba",
-  meta: [
-    { name: "description", content: "Przepisy na domowe pieczywo, lista przepisów, kalkulator ciasta na pizzę i kalkulator hydratacji. Just Bread pomaga w domowym pieczeniu." },
-    { property: "og:title", content: "Just Bread - domowe pieczenie chleba" },
-    { property: "og:description", content: "Przeglądaj przepisy na domowe pieczywo i skorzystaj z kalkulatora pizzy lub hydratacji." },
-    { property: "og:type", content: "website" },
-  ],
-  link: [{ rel: "canonical", href: canonicalUrl("/") }],
+// A few popular recipes linked straight from the home page.
+const featuredRecipeIds = [3, 0, 7]
+const featuredRecipes = computed(() =>
+  featuredRecipeIds
+    .map((id) => recipes.find((recipe) => recipe.id === id))
+    .filter((recipe) => recipe !== undefined)
+    .map((recipe) => ({ id: recipe.id, title: recipe.title[locale.value].trim() })),
+)
+
+useSeo(() => ({
+  path: "/",
+  title: t("meta_title"),
+  description: t("meta_description"),
+}))
+
+useHead(() => ({
   script: [{
+    key: "home-jsonld",
     type: "application/ld+json",
     innerHTML: JSON.stringify({
       "@context": "https://schema.org",
@@ -28,18 +41,19 @@ useHead({
           "@type": "Organization",
           name: "Just Bread",
           url: canonicalUrl("/"),
+          logo: canonicalUrl("/android-chrome-512x512.png"),
           sameAs: ["https://www.instagram.com/justbreadapp/"],
         },
         {
           "@type": "WebSite",
           name: "Just Bread",
-          url: canonicalUrl("/"),
-          inLanguage: "pl",
+          url: canonicalUrl(localePath("/", locale.value)),
+          inLanguage: locale.value,
         },
       ],
     }),
   }],
-});
+}))
 
 </script>
 
@@ -49,7 +63,10 @@ useHead({
     <div class="flex flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row sm:gap-12 sm:px-6 sm:py-16">
       <div class="w-full text-center sm:ml-8 sm:w-auto sm:text-left">
         <img class="mx-auto h-20 w-auto sm:mx-0 sm:h-24" src="../assets/Logo_Just_Bread.svg" alt="Just Bread" width="238" height="104" />
-        <h1 class="mb-4 mt-4 text-2xl font-semibold sm:text-3xl">{{ t('welcome') }}</h1>
+        <h1 class="mb-4 mt-4 text-2xl font-semibold sm:text-3xl">
+          {{ t('welcome') }}
+          <span class="mt-2 block text-base font-normal text-gray_dark sm:text-lg">{{ t('welcome_detail') }}</span>
+        </h1>
         <download-buttons class="justify-center sm:justify-start"></download-buttons>
       </div>
       <img class="h-auto max-h-80 w-auto sm:max-h-96" src="../assets/home_1.png" :alt="t('home_screen_alt')" width="440" height="700" fetchpriority="high" />
@@ -199,7 +216,7 @@ useHead({
 
           <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
             <RouterLink
-              to="/hydration-calculator"
+              :to="lp('/hydration-calculator')"
               class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
@@ -214,7 +231,7 @@ useHead({
             </RouterLink>
 
             <RouterLink
-              to="/pizza-calculator"
+              :to="lp('/pizza-calculator')"
               class="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
             >
               <div class="flex h-full flex-col p-8 sm:p-10">
@@ -238,9 +255,18 @@ useHead({
           <p class="text-sm font-semibold uppercase tracking-widest text-gray_dark">{{ t('recipes_badge') }}</p>
           <h2 id="home-recipes-heading" class="mt-2 text-2xl font-semibold text-gray_dark sm:text-3xl">{{ t('recipes_card_title') }}</h2>
           <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray_dark sm:text-lg">{{ t('recipes_card_text') }}</p>
+          <p id="home-featured-recipes" class="mt-5 text-sm font-semibold text-gray_dark">{{ t('featured_recipes') }}</p>
+          <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1" aria-labelledby="home-featured-recipes">
+            <li v-for="recipe in featuredRecipes" :key="recipe.id">
+              <RouterLink
+                :to="lp(`/recipes/${recipe.id}`)"
+                class="inline-flex min-h-11 items-center font-semibold text-brown underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
+              >{{ recipe.title }}</RouterLink>
+            </li>
+          </ul>
         </div>
         <RouterLink
-          to="/recipes"
+          :to="lp('/recipes')"
           class="group inline-flex w-fit items-center gap-2 rounded-xl bg-white px-5 py-4 font-semibold text-gray_dark shadow-sm transition-all hover:gap-3 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray_dark"
         >
           {{ t('recipes_card_link') }} <span class="transition-transform group-hover:translate-x-1">→</span>
@@ -282,6 +308,10 @@ en:
   calculator_badge: Calculator
   recipes_card_title: Homemade baking recipes
   recipes_card_text: Explore the recipe list and find a tried-and-tested recipe for bread, rolls, or pizza.
+  featured_recipes: "Popular recipes:"
+  meta_title: Just Bread – homemade bread recipes and dough calculators
+  meta_description: Homemade bread and pizza recipes, a pizza dough calculator and a bread hydration calculator. Just Bread helps you bake at home, on the web and in the app.
+  welcome_detail: Bread recipes and dough calculators in one app
   recipes_card_link: Browse all recipes
   hydration_card_title: Dough hydration calculator
   hydration_card_text: Calculate your dough's hydration and find the right ratio of water to flour.
@@ -352,6 +382,10 @@ pl:
   calculator_badge: Kalkulator
   recipes_card_title: Przepisy na domowe wypieki
   recipes_card_text: Znajdź sprawdzony przepis na chleb, bułki lub pizzę na liście przepisów Just Bread.
+  featured_recipes: "Popularne przepisy:"
+  meta_title: Just Bread – domowe pieczenie chleba, przepisy i kalkulatory
+  meta_description: Przepisy na domowe pieczywo i pizzę, kalkulator ciasta na pizzę i kalkulator hydratacji. Just Bread pomaga piec w domu – na stronie i w aplikacji.
+  welcome_detail: Przepisy na domowe pieczywo i kalkulatory ciasta w jednej aplikacji
   recipes_card_link: Zobacz listę przepisów
   hydration_card_title: Kalkulator hydratacji ciasta
   hydration_card_text: Oblicz hydratację ciasta i dobierz odpowiednią proporcję wody do mąki.

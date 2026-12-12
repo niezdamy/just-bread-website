@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 
 import NavigationBar from "../components/NavigationBar.vue";
-import { canonicalUrl } from "../seo";
+import { useLocalePath, useSeo } from "../composables/useSeo";
 
 const { t } = useI18n({ inheritLocale: true });
 
-useHead(() => ({
+const lp = useLocalePath();
+
+useSeo(() => ({
+  path: "/contact",
   title: `${t("meta_title")} | Just Bread`,
-  meta: [{ name: "description", content: t("meta_description") }],
-  link: [{ rel: "canonical", href: canonicalUrl("/contact") }],
+  description: t("meta_description"),
 }));
 </script>
 
@@ -88,7 +89,7 @@ useHead(() => ({
           <h2 id="other-ways-heading">{{ t("other_ways_title") }}</h2>
           <p class="panel-description">{{ t("other_ways_text") }}</p>
           <div class="elsewhere-links">
-            <RouterLink to="/faq">
+            <RouterLink :to="lp('/faq')">
               {{ t("faq_link") }}
             </RouterLink>
             <a
