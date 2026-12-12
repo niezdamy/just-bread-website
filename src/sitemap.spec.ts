@@ -14,6 +14,8 @@ describe("sitemap", () => {
       expect(paths).toContain(`/recipes/${recipe.id}`);
     }
     expect(paths).not.toContain("/privacy-policy");
+    expect(paths).toContain("/en");
+    expect(paths).toContain("/en/recipes/3");
   });
 
   it("renders absolute URLs without a doubled slash", () => {

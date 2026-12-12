@@ -6,26 +6,52 @@ import { describe, expect, it } from "vitest";
 import { createI18n } from "vue-i18n";
 import RecipeDetail from "./RecipeDetail.vue";
 
-function mountRecipeDetail(head: Plugin = createHead()) {
+function mountRecipeDetail(head: Plugin = createHead(), { recipeId = 5, locale = "pl" }: { recipeId?: number; locale?: "pl" | "en" } = {}) {
   const i18n = createI18n({
     legacy: false,
-    locale: "pl",
+    locale,
     messages: { pl: {} },
   });
 
   return mount(RecipeDetail, {
-    props: { recipeId: 5 },
+    props: { recipeId },
     global: {
       plugins: [i18n, head],
       stubs: {
         NavigationBar: true,
-        RouterLink: true,
+        RouterLink: {
+          props: ["to"],
+          template: '<a :href="to"><slot /></a>',
+        },
       },
     },
   });
 }
 
 describe("RecipeDetail", () => {
+  it("describes the recipe for search results and shares its own photo", async () => {
+    const head = createServerHead();
+    mountRecipeDetail(head, { recipeId: 3 });
+
+    const { headTags } = await renderSSRHead(head);
+
+    expect(headTags).toContain('content="Szybki chleb drożdżowy – czas: 2 h, poziom: łatwy.');
+    expect(headTags).toMatch(/<meta property="og:image" content="https:\/\/justbread\.app\/[^"]*quick-yeast-bread[^"]*">/);
+    expect(headTags).toContain('<meta property="og:type" content="article">');
+  });
+
+  it("links related recipes and the matching calculator in the page language", () => {
+    const polish = mountRecipeDetail(undefined, { recipeId: 7 });
+    const english = mountRecipeDetail(undefined, { recipeId: 7, locale: "en" });
+
+    expect(polish.get('aside[aria-labelledby="recipe-calculator-heading"] a').attributes("href")).toBe("/pizza-calculator");
+    expect(polish.text()).toContain("Może Ci się spodobać");
+    expect(polish.find('a[href="/recipes/5"]').exists()).toBe(true);
+    expect(polish.find('a[href="/recipes/7"]').exists()).toBe(false);
+    expect(english.get('aside[aria-labelledby="recipe-calculator-heading"] a').attributes("href")).toBe("/en/pizza-calculator");
+    expect(english.find('a[href="/en/recipes/5"]').exists()).toBe(true);
+  });
+
   it("publishes schema.org Recipe data and step anchors for search engines", async () => {
     const head = createServerHead();
     const wrapper = mountRecipeDetail(head);
@@ -36,6 +62,7 @@ describe("RecipeDetail", () => {
 
     expect(data["@type"]).toBe("Recipe");
     expect(data.url).toBe("https://justbread.app/recipes/5");
+    expect(data.description).toBe(headTags.match(/<meta name="description" content="([^"]*)"/)?.[1]);
     expect(data.image[0]).toMatch(/^https:\/\/justbread\.app\//);
     expect(data.recipeInstructions.length).toBeGreaterThan(0);
     for (const step of data.recipeInstructions) {

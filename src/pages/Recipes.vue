@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
-import { canonicalUrl } from "../seo";
+import { useLocalePath, useSeo } from "../composables/useSeo";
 import { filterRecipes, getRecipeImage, getRecipeImageSrcSet, recipes } from "../recipes";
 
 const { locale, t } = useI18n({ inheritLocale: true });
 const search = ref("");
 const selectedCategory = ref("");
+const lp = useLocalePath();
 const language = computed(() => locale.value === "en" ? "en" : "pl");
 const categories = computed(() => [
   ...new Set(recipes.map((recipe) => recipe.category[language.value])),
@@ -17,16 +17,12 @@ const visibleRecipes = computed(() =>
   filterRecipes(search.value, language.value, selectedCategory.value),
 );
 
-useHead({
-  title: "Przepisy na domowe pieczywo | Just Bread",
-  meta: [
-    {
-      name: "description",
-      content: "Odkryj przepisy na domowe pieczywo, pizzę i zakwas. Wyszukuj i piecz krok po kroku z Just Bread.",
-    },
-  ],
-  link: [{ rel: "canonical", href: canonicalUrl("/recipes") }],
-});
+useSeo(() => ({
+  path: "/recipes",
+  title: `${t("meta_title")} | Just Bread`,
+  description: t("meta_description"),
+  image: getRecipeImage("assets/recipes/daily-wheat-bread-02.jpeg"),
+}));
 </script>
 
 <template>
@@ -102,7 +98,7 @@ useHead({
         <RouterLink
           v-for="recipe in visibleRecipes"
           :key="recipe.id"
-          :to="`/recipes/${recipe.id}`"
+          :to="lp(`/recipes/${recipe.id}`)"
           class="group overflow-hidden rounded-3xl border border-[#eee7dd] bg-white shadow-[0_8px_28px_rgba(50,35,20,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(50,35,20,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b6a27]"
         >
           <div class="relative aspect-[4/3] overflow-hidden bg-gray">
@@ -157,7 +153,9 @@ useHead({
 <i18n lang="yaml">
 en:
   eyebrow: Just Bread · recipe collection
-  title: A little more joy in every bake.
+  title: Homemade bread and pizza recipes
+  meta_title: Homemade bread and pizza recipes
+  meta_description: Tried-and-tested recipes for sourdough and yeast bread, pizza, rolls and banana bread. Search by name or ingredient and bake step by step.
   lead: Find your next loaf, pizza or sourdough starter and follow each recipe one step at a time.
   recipe_count: "{count} carefully prepared recipes"
   collection: From our kitchen
@@ -173,7 +171,9 @@ en:
   clear_filters: Clear filters
 pl:
   eyebrow: Just Bread · kolekcja przepisów
-  title: Więcej radości w każdym wypieku.
+  title: Przepisy na domowy chleb i pizzę
+  meta_title: Przepisy na domowe pieczywo i pizzę
+  meta_description: Sprawdzone przepisy na chleb na zakwasie i drożdżach, pizzę, bułki i chlebek bananowy. Wyszukuj po nazwie lub składniku i piecz krok po kroku.
   lead: Znajdź swój kolejny chleb, pizzę lub zakwas i przejdź przez każdy przepis krok po kroku.
   recipe_count: "{count} sprawdzonych przepisów"
   collection: Z naszej kuchni

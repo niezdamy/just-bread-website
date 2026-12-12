@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { buildRecipeJsonLd, serializeJsonLd, toIsoDuration } from "./recipeSchema";
+import {
+  buildRecipeDescription,
+  buildRecipeJsonLd,
+  recipeCalculatorPath,
+  relatedRecipeIds,
+  serializeJsonLd,
+  toIsoDuration,
+} from "./recipeSchema";
 import { recipes } from "./recipes";
 
 describe("toIsoDuration", () => {
@@ -44,5 +51,40 @@ describe("buildRecipeJsonLd", () => {
 
   it("escapes markup so the data cannot close its script tag", () => {
     expect(serializeJsonLd({ name: "</script>" })).not.toContain("</script>");
+  });
+});
+
+describe("buildRecipeDescription", () => {
+  const recipe = (id: number) => recipes.find((item) => item.id === id)!;
+
+  it("summarizes time, difficulty and main ingredients in each language", () => {
+    expect(buildRecipeDescription(recipe(3), "pl")).toBe(
+      "Szybki chleb drożdżowy – czas: 2 h, poziom: łatwy. Składniki: woda, mąka, sól, suche drożdże, cukier. Przepis krok po kroku ze zdjęciami.",
+    );
+    expect(buildRecipeDescription(recipe(3), "en")).toContain("Fast yeast bread – total time: 2 h, difficulty: beginner.");
+  });
+
+  it("shortens long ingredient lists", () => {
+    expect(buildRecipeDescription(recipe(4), "pl")).toContain("i inne.");
+  });
+});
+
+describe("related recipes", () => {
+  const recipe = (id: number) => recipes.find((item) => item.id === id)!;
+
+  it("suggests the same kind of bake first and never the recipe itself", () => {
+    const pizza = relatedRecipeIds(recipe(5), recipes);
+    const bread = relatedRecipeIds(recipe(3), recipes);
+
+    expect(pizza[0]).toBe(7);
+    expect(pizza).not.toContain(5);
+    expect(bread).toHaveLength(3);
+    expect(bread.every((id) => !/pizza/i.test(recipe(id).title.en))).toBe(true);
+  });
+
+  it("links pizza to the pizza calculator and bread to the hydration calculator", () => {
+    expect(recipeCalculatorPath(recipe(7))).toBe("/pizza-calculator");
+    expect(recipeCalculatorPath(recipe(0))).toBe("/hydration-calculator");
+    expect(recipeCalculatorPath(recipe(4))).toBeUndefined();
   });
 });

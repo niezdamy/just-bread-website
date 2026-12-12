@@ -1,17 +1,16 @@
 
 <script setup lang="ts">
-import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
-import { canonicalUrl } from "../seo";
+import { useSeo } from "../composables/useSeo";
 
 const { t } = useI18n({ inheritLocale: true });
 
-useHead({
-  title: "FAQ | Just Bread",
-  meta: [{ name: "description", content: "Odpowiedzi na najczęstsze pytania o aplikację Just Bread i domowe pieczenie chleba." }],
-  link: [{ rel: "canonical", href: canonicalUrl("/faq") }],
-});
+useSeo(() => ({
+  path: "/faq",
+  title: `${t("meta_title")} | Just Bread`,
+  description: t("meta_description"),
+}));
 </script>
 
 <template>
@@ -473,6 +472,8 @@ useHead({
 
 <i18n lang="yaml">
 en:
+  meta_title: FAQ – bread baking and the Just Bread app
+  meta_description: Answers to common questions about the Just Bread app, sourdough, hydration and baking bread at home.
   eyebrow: Just Bread / Help desk
   title: Frequently asked questions
   art_caption: GOOD TO KNOW · 05
@@ -494,6 +495,8 @@ en:
   contact_heading: Need more help?
   contact_text: Feel free to contact us.
 pl:
+  meta_title: FAQ – pieczenie chleba i aplikacja Just Bread
+  meta_description: Odpowiedzi na najczęstsze pytania o aplikację Just Bread, zakwas, hydratację i domowe pieczenie chleba.
   eyebrow: Just Bread / Pomoc
   title: Najczęściej zadawane pytania
   art_caption: WARTO WIEDZIEĆ · 05
