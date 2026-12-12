@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
+import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 
 import { getAnalyticsConsent, setAnalyticsConsent, type AnalyticsConsent } from "./analytics";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+
+// unhead renders lang="en" by default; keep it in sync with the page language.
+useHead({ htmlAttrs: { lang: locale } });
 
 const consent = ref(getAnalyticsConsent());
 const showConsentBanner = computed(() => consent.value === null);

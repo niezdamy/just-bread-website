@@ -1,9 +1,12 @@
+import { createHead } from "@unhead/vue/client";
+import { createHead as createServerHead, renderSSRHead } from "@unhead/vue/server";
 import { mount } from "@vue/test-utils";
+import type { Plugin } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { createI18n } from "vue-i18n";
 import App from "./App.vue";
 
-function mountApp(locale: "en" | "pl" = "pl") {
+function mountApp(locale: "en" | "pl" = "pl", head: Plugin = createHead()) {
   window.localStorage.clear();
   const i18n = createI18n({
     legacy: false,
@@ -13,7 +16,7 @@ function mountApp(locale: "en" | "pl" = "pl") {
 
   return mount(App, {
     global: {
-      plugins: [i18n],
+      plugins: [i18n, head],
       stubs: {
         "router-view": true,
         RouterLink: {
@@ -24,6 +27,17 @@ function mountApp(locale: "en" | "pl" = "pl") {
     },
   });
 }
+
+describe("document language", () => {
+  it.each(["pl", "en"] as const)("prerenders <html lang> as %s", async (locale) => {
+    const head = createServerHead();
+    mountApp(locale, head);
+
+    const { htmlAttrs } = await renderSSRHead(head);
+
+    expect(htmlAttrs).toContain(`lang="${locale}"`);
+  });
+});
 
 describe("analytics consent", () => {
   it("offers clear consent choices and stores a decline", async () => {

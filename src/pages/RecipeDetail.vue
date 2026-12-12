@@ -3,7 +3,8 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
-import { canonicalUrl } from "../seo";
+import { buildRecipeJsonLd, serializeJsonLd } from "../recipeSchema";
+import { canonicalUrl, siteUrl } from "../seo";
 import { getRecipeImage, getRecipeImageSrcSet, recipes } from "../recipes";
 
 const props = defineProps<{ recipeId: number }>();
@@ -60,18 +61,31 @@ onUnmounted(() => {
   document.body.style.overflow = previousBodyOverflow;
 });
 
-useHead(() => ({
-  title: recipe.value
-    ? `${recipe.value.title[language.value].trim()} | Just Bread`
-    : `${t("not_found")} | Just Bread`,
-  meta: [{
-    name: "description",
-    content: recipe.value
-      ? `${recipe.value.title[language.value].trim()} — ${recipe.value.category[language.value]}. ${t("meta_description")}`
-      : t("not_found_description"),
-  }],
-  link: [{ rel: "canonical", href: canonicalUrl(`/recipes/${props.recipeId}`) }],
-}));
+useHead(() => {
+  const url = canonicalUrl(`/recipes/${props.recipeId}`);
+  const description = recipe.value
+    ? `${recipe.value.title[language.value].trim()} — ${recipe.value.category[language.value]}. ${t("meta_description")}`
+    : t("not_found_description");
+
+  return {
+    title: recipe.value
+      ? `${recipe.value.title[language.value].trim()} | Just Bread`
+      : `${t("not_found")} | Just Bread`,
+    meta: [{ name: "description", content: description }],
+    link: [{ rel: "canonical", href: url }],
+    script: recipe.value
+      ? [{
+          key: "recipe-jsonld",
+          type: "application/ld+json",
+          innerHTML: serializeJsonLd(buildRecipeJsonLd(recipe.value, language.value, {
+            url,
+            description,
+            imageUrl: new URL(getRecipeImage(recipe.value.image), `${siteUrl}/`).href,
+          })),
+        }]
+      : [],
+  };
+});
 </script>
 
 <template>
@@ -141,7 +155,7 @@ useHead(() => ({
           <section aria-labelledby="method-heading">
             <h2 id="method-heading" class="text-2xl font-semibold">{{ t("method") }}</h2>
             <ol class="mt-5 space-y-6">
-              <li v-for="(step, index) in recipe.steps" :key="step.id" class="relative flex gap-4">
+              <li v-for="(step, index) in recipe.steps" :id="`step-${step.id}`" :key="step.id" class="relative flex gap-4">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold font-semibold text-[#302313]">{{ index + 1 }}</span>
                 <div class="min-w-0 border-b border-[#eee7dd] pb-6">
                   <h3 class="text-lg font-semibold">{{ step.title[language] }}</h3>
