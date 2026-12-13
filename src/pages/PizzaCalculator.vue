@@ -3,68 +3,54 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
+import RelatedRecipes from "../components/RelatedRecipes.vue";
+import { useLocale, useLocalePath, useSeo } from "../composables/useSeo";
+import { getRecipeImage, recipes } from "../recipes";
 import { canonicalUrl } from "../seo";
 
 const { t } = useI18n({ inheritLocale: true });
-const pageUrl = canonicalUrl("/pizza-calculator");
+const locale = useLocale();
+const lp = useLocalePath();
+const faqItems = ["hydration", "yeast", "fermentation"] as const;
+// Pizza recipes to bake with the calculated dough.
+const pizzaRecipeIds = [7, 5];
+const pizzaRecipe = recipes.find((recipe) => recipe.id === pizzaRecipeIds[0])!;
 
-useHead({
-  title: "Kalkulator ciasta na pizzę | Just Bread",
-  meta: [
-    { name: "description", content: "Oblicz składniki ciasta na pizzę neapolitańską, klasyczną lub rzymską dla wybranej liczby porcji i masy kulek." },
-    { property: "og:title", content: "Kalkulator ciasta na pizzę | Just Bread" },
-    { property: "og:description", content: "Oblicz składniki ciasta na pizzę neapolitańską, klasyczną lub rzymską." },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: pageUrl },
-    { name: "twitter:card", content: "summary" },
-  ],
-  link: [{ rel: "canonical", href: pageUrl }],
+useSeo(() => ({
+  path: "/pizza-calculator",
+  title: `${t("meta_title")} | Just Bread`,
+  description: t("meta_description"),
+  image: getRecipeImage(pizzaRecipe.image),
+}));
+
+useHead(() => ({
   script: [{
+    key: "pizza-calculator-jsonld",
     type: "application/ld+json",
     innerHTML: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "Kalkulator ciasta na pizzę",
-      description: "Kalkulator ilości składników do ciasta na pizzę neapolitańską, klasyczną lub rzymską.",
-      url: pageUrl,
+      name: t("meta_title"),
+      description: t("meta_description"),
+      url: canonicalUrl(lp("/pizza-calculator")),
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Web",
-      inLanguage: "pl",
+      inLanguage: locale.value,
     }),
   }, {
+    key: "pizza-calculator-faq-jsonld",
     type: "application/ld+json",
     innerHTML: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Jaką hydratację wybrać do pizzy neapolitańskiej?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Zacznij od 65%. Taka wartość daje ciasto wygodne do pracy ręcznej i jednocześnie sprzyja lekkiemu rantowi. Dopasuj ją do mąki, czasu fermentacji i własnej wprawy w formowaniu.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Jakie drożdże wybrać?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Wybierz drożdże, które masz w domu. Kalkulator dostosowuje ich ilość do drożdży świeżych lub suszonych, ale czas i temperatura fermentacji nadal wymagają dopasowania do warunków.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Czy fermentacja 18–24 godziny jest obowiązkowa?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Nie. To prosty punkt wyjścia dla fermentacji w lodówce. Dostosuj czas do temperatury w pomieszczeniu i lodówce oraz do siły użytej mąki.",
-          },
-        },
-      ],
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: t(`faq_${item}_question`),
+        acceptedAnswer: { "@type": "Answer", text: t(`faq_${item}_answer`) },
+      })),
     }),
   }],
-});
+}));
 
 const portions = ref(4);
 const doughBallWeight = ref(250);
@@ -280,7 +266,7 @@ function resetCalculator() {
       <section aria-labelledby="pizza-faq-heading" class="group/article p-6 sm:p-8 bg-white border border-gold/20 rounded-lg hover:border-gold/40 transition-all duration-500 hover:shadow-lg">
         <h2 id="pizza-faq-heading" class="text-2xl font-semibold text-gray_dark">{{ t("faq_title") }}</h2>
         <div class="mt-5 divide-y divide-gold/20">
-          <section v-for="item in ['hydration', 'yeast', 'fermentation']" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
+          <section v-for="item in faqItems" :key="item" class="py-5 group/faq hover:bg-gold/5 px-2 rounded transition-colors duration-300">
             <h3 class="font-semibold text-gray_dark">{{ t(`faq_${item}_question`) }}</h3>
             <p class="mt-2 text-gray_dark leading-relaxed">{{ t(`faq_${item}_answer`) }}</p>
           </section>
@@ -291,9 +277,11 @@ function resetCalculator() {
         <div class="relative z-10">
           <h2 class="text-xl font-semibold text-gray_dark">{{ t("hydration_guide_title") }}</h2>
           <p class="mt-3 text-gray_dark leading-relaxed">{{ t("hydration_guide_text") }}</p>
-          <router-link class="mt-4 inline-block px-4 py-2 bg-gold text-[#2B2118] font-semibold rounded hover:shadow-md hover:scale-105 transition-all duration-300" to="/hydration-guide">{{ t("hydration_guide_link") }}</router-link>
+          <router-link class="mt-4 inline-block px-4 py-2 bg-gold text-[#2B2118] font-semibold rounded hover:shadow-md hover:scale-105 transition-all duration-300" :to="lp('/hydration-guide')">{{ t("hydration_guide_link") }}</router-link>
         </div>
       </aside>
+
+      <RelatedRecipes :recipe-ids="pizzaRecipeIds" :title="t('related_recipes_title')" />
     </article>
     <NavigationBar />
   </main>
@@ -335,6 +323,9 @@ en:
   starting_point_title: A practical starting point for pizza dough
   starting_point_text: 65% hydration is a balanced place to start when stretching dough by hand. If your flour and technique can handle wetter dough, increase hydration gradually by 1–2 percentage points.
   faq_title: Pizza dough calculator FAQ
+  meta_title: Pizza dough calculator
+  meta_description: Calculate the flour, water, salt and yeast for Neapolitan, classic or Roman pizza dough for any number of dough balls.
+  related_recipes_title: Pizza recipes to bake with this dough
   faq_hydration_question: What hydration should I use for Neapolitan-style pizza?
   faq_hydration_answer: Start at 65%. This produces dough that is manageable by hand while still giving a light crust. Adapt the value to your flour, fermentation, and shaping experience.
   faq_yeast_question: Which yeast should I choose?
@@ -379,6 +370,9 @@ pl:
   starting_point_title: Od czego zacząć przy cieście na pizzę?
   starting_point_text: Hydratacja 65% to zrównoważony punkt wyjścia do ręcznego rozciągania ciasta. Jeśli mąka i technika pozwalają na bardziej wilgotne ciasto, zwiększaj hydratację stopniowo, o 1–2 punkty procentowe.
   faq_title: Pytania o kalkulator ciasta na pizzę
+  meta_title: Kalkulator ciasta na pizzę
+  meta_description: Oblicz składniki ciasta na pizzę neapolitańską, klasyczną lub rzymską dla wybranej liczby porcji i masy kulek.
+  related_recipes_title: Przepisy na pizzę z tego ciasta
   faq_hydration_question: Jaką hydratację wybrać do pizzy neapolitańskiej?
   faq_hydration_answer: Zacznij od 65%. Taka wartość daje ciasto wygodne do pracy ręcznej i jednocześnie sprzyja lekkiemu rantowi. Dopasuj ją do mąki, czasu fermentacji i własnej wprawy w formowaniu.
   faq_yeast_question: Jakie drożdże wybrać?

@@ -7,9 +7,11 @@ import HydrationCalculatorPage from "./pages/HydrationCalculator.vue";
 import HydrationGuidePage from "./pages/HydrationGuide.vue";
 import RecipesPage from "./pages/Recipes.vue";
 import RecipeDetailPage from "./pages/RecipeDetail.vue";
+import type { RouteRecordRaw } from "vue-router";
 import { recipes } from "./recipes";
+import { localePath, locales } from "./seo";
 
-export const routes = [
+const pages: RouteRecordRaw[] = [
   { path: "/", component: HomePage },
   { path: "/pizza-calculator", component: PizzaCalculatorPage },
   { path: "/hydration-calculator", component: HydrationCalculatorPage },
@@ -22,7 +24,18 @@ export const routes = [
   })),
   { path: "/faq", component: FaqPage },
   { path: "/privacy", component: PrivacyPage },
+  { path: "/contact", component: ContactPage },
+];
+
+// Every page exists in each language: Polish at the root, English under /en.
+export const routes: RouteRecordRaw[] = [
+  ...locales.flatMap((locale) =>
+    pages.map((page) => ({
+      ...page,
+      path: localePath(page.path, locale),
+      meta: { locale },
+    }) as RouteRecordRaw),
+  ),
   // Legacy URL used by the App Store and Google Play listings.
   { path: "/privacy-policy", redirect: "/privacy" },
-  { path: "/contact", component: ContactPage },
 ];

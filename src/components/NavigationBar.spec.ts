@@ -1,6 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import { createI18n } from "vue-i18n";
+import { localeFromPath } from "../seo";
 import NavigationBar from "./NavigationBar.vue";
 
 const currentPath = { value: "/" };
@@ -15,7 +16,8 @@ vi.mock("vue-router", () => ({
 
 function mountNav(path: string) {
   currentPath.value = path;
-  const i18n = createI18n({ legacy: false, locale: "en", messages: { en: {}, pl: {} } });
+  // As in the app, the URL decides the page language.
+  const i18n = createI18n({ legacy: false, locale: localeFromPath(path), messages: { en: {}, pl: {} } });
 
   return mount(NavigationBar, {
     global: {
@@ -48,5 +50,24 @@ describe("NavigationBar", () => {
 
     expect(wrapper.get('a[href="/recipes"]').attributes("aria-current")).toBe("page");
     expect(wrapper.get('a[href="/"]').attributes("aria-current")).toBeUndefined();
+  });
+
+  it("keeps English pages linking to English pages", () => {
+    const wrapper = mountNav("/en/faq");
+
+    expect(wrapper.get('a[href="/en/faq"]').attributes("aria-current")).toBe("page");
+    expect(wrapper.get('a[href="/en/recipes"]').text()).toBe("Recipes");
+    expect(wrapper.find('a[href="/recipes"]').exists()).toBe(false);
+  });
+
+  it("switches to the same page in the other language", () => {
+    const polish = mountNav("/recipes/3").get('a[hreflang="en"]');
+    const english = mountNav("/en/recipes/3").get('a[hreflang="pl"]');
+
+    expect(polish.attributes("href")).toBe("/en/recipes/3");
+    expect(polish.attributes("lang")).toBe("en");
+    expect(polish.text()).toBe("English");
+    expect(english.attributes("href")).toBe("/recipes/3");
+    expect(english.text()).toBe("Polski");
   });
 });

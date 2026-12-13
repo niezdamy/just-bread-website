@@ -3,9 +3,11 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 
+import { useLocalePath } from "./composables/useSeo";
 import { getAnalyticsConsent, setAnalyticsConsent, type AnalyticsConsent } from "./analytics";
 
 const { t, locale } = useI18n();
+const lp = useLocalePath();
 
 // unhead renders lang="en" by default; keep it in sync with the page language.
 useHead({ htmlAttrs: { lang: locale } });
@@ -49,7 +51,8 @@ onUnmounted(() => {
       </span>
       <div>
         <p class="consent-eyebrow">{{ t('consent_eyebrow') }}</p>
-        <h2 id="analytics-consent-title">{{ t('consent_title') }}</h2>
+        <!-- Not a heading: the banner is in every prerendered page and must not enter the page outline. -->
+        <p id="analytics-consent-title" class="consent-title">{{ t('consent_title') }}</p>
       </div>
     </div>
     <p id="analytics-consent-description" class="consent-description">
@@ -71,7 +74,7 @@ onUnmounted(() => {
         {{ t('consent_accept') }}
       </button>
     </div>
-    <router-link to="/privacy" class="consent-privacy">{{ t('consent_privacy_link') }}<span aria-hidden="true">↗</span></router-link>
+    <router-link :to="lp('/privacy')" class="consent-privacy">{{ t('consent_privacy_link') }}<span aria-hidden="true">↗</span></router-link>
   </section>
 </template>
 
@@ -128,7 +131,7 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-.consent-heading h2 {
+.consent-title {
   margin: 0.2rem 0 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.45rem;

@@ -3,13 +3,22 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useHead } from "@unhead/vue";
 import { useI18n } from "vue-i18n";
 import NavigationBar from "../components/NavigationBar.vue";
-import { buildRecipeJsonLd, serializeJsonLd } from "../recipeSchema";
-import { canonicalUrl, siteUrl } from "../seo";
+import RelatedRecipes from "../components/RelatedRecipes.vue";
+import { useLocalePath, useSeo } from "../composables/useSeo";
+import {
+  buildRecipeDescription,
+  buildRecipeJsonLd,
+  recipeCalculatorPath,
+  relatedRecipeIds,
+  serializeJsonLd,
+} from "../recipeSchema";
+import { absoluteUrl, canonicalUrl } from "../seo";
 import { getRecipeImage, getRecipeImageSrcSet, recipes } from "../recipes";
 
 const props = defineProps<{ recipeId: number }>();
 const { locale, t } = useI18n({ inheritLocale: true });
 const language = computed(() => locale.value === "en" ? "en" : "pl");
+const lp = useLocalePath();
 const recipe = computed(() => recipes.find((item) => item.id === props.recipeId));
 const selectedPhoto = ref<{ path: string; alt: string } | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
@@ -61,37 +70,44 @@ onUnmounted(() => {
   document.body.style.overflow = previousBodyOverflow;
 });
 
-useHead(() => {
-  const url = canonicalUrl(`/recipes/${props.recipeId}`);
-  const description = recipe.value
-    ? `${recipe.value.title[language.value].trim()} — ${recipe.value.category[language.value]}. ${t("meta_description")}`
-    : t("not_found_description");
-
-  return {
-    title: recipe.value
-      ? `${recipe.value.title[language.value].trim()} | Just Bread`
-      : `${t("not_found")} | Just Bread`,
-    meta: [{ name: "description", content: description }],
-    link: [{ rel: "canonical", href: url }],
-    script: recipe.value
-      ? [{
-          key: "recipe-jsonld",
-          type: "application/ld+json",
-          innerHTML: serializeJsonLd(buildRecipeJsonLd(recipe.value, language.value, {
-            url,
-            description,
-            imageUrl: new URL(getRecipeImage(recipe.value.image), `${siteUrl}/`).href,
-          })),
-        }]
-      : [],
-  };
+const description = computed(() =>
+  recipe.value ? buildRecipeDescription(recipe.value, language.value) : t("not_found_description"),
+);
+const relatedIds = computed(() => (recipe.value ? relatedRecipeIds(recipe.value, recipes) : []));
+const calculator = computed(() => {
+  const path = recipe.value ? recipeCalculatorPath(recipe.value) : undefined;
+  return path ? { path, key: path === "/pizza-calculator" ? "pizza" : "hydration" } : undefined;
 });
+
+useSeo(() => ({
+  path: `/recipes/${props.recipeId}`,
+  title: recipe.value
+    ? `${recipe.value.title[language.value].trim()} | Just Bread`
+    : `${t("not_found")} | Just Bread`,
+  description: description.value,
+  image: recipe.value ? getRecipeImage(recipe.value.image) : undefined,
+  type: "article",
+}));
+
+useHead(() => ({
+  script: recipe.value
+    ? [{
+        key: "recipe-jsonld",
+        type: "application/ld+json",
+        innerHTML: serializeJsonLd(buildRecipeJsonLd(recipe.value, language.value, {
+          url: canonicalUrl(lp(`/recipes/${props.recipeId}`)),
+          description: description.value,
+          imageUrl: absoluteUrl(getRecipeImage(recipe.value.image)),
+        })),
+      }]
+    : [],
+}));
 </script>
 
 <template>
   <main class="min-h-screen bg-whtite_gray text-[#2b2118]">
     <section v-if="recipe" class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-      <RouterLink to="/recipes" class="inline-flex items-center gap-2 font-semibold text-[#80571f] hover:underline">
+      <RouterLink :to="lp('/recipes')" class="inline-flex items-center gap-2 font-semibold text-[#80571f] hover:underline">
         <span aria-hidden="true">←</span>{{ t("back_to_recipes") }}
       </RouterLink>
 
@@ -204,7 +220,22 @@ useHead(() => {
         </p>
       </article>
 
-      <RouterLink to="/recipes" class="mt-8 inline-flex items-center gap-2 font-semibold text-[#80571f] hover:underline">
+      <aside
+        v-if="calculator"
+        class="mt-10 rounded-3xl border border-[#eee7dd] bg-white p-6 sm:p-8"
+        aria-labelledby="recipe-calculator-heading"
+      >
+        <h2 id="recipe-calculator-heading" class="text-xl font-semibold">{{ t(`calculator_title_${calculator.key}`) }}</h2>
+        <p class="mt-2 text-gray_dark">{{ t(`calculator_text_${calculator.key}`) }}</p>
+        <RouterLink
+          :to="lp(calculator.path)"
+          class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 py-3 font-semibold text-[#302313] hover:bg-[#f2a900] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brown"
+        >{{ t(`calculator_link_${calculator.key}`) }} <span aria-hidden="true">→</span></RouterLink>
+      </aside>
+
+      <RelatedRecipes class="mt-10" :recipe-ids="relatedIds" :title="t('related_recipes')" />
+
+      <RouterLink :to="lp('/recipes')" class="mt-8 inline-flex items-center gap-2 font-semibold text-[#80571f] hover:underline">
         <span aria-hidden="true">←</span>{{ t("back_to_recipes") }}
       </RouterLink>
     </section>
@@ -213,7 +244,7 @@ useHead(() => {
       <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#9b6a27]">Just Bread</p>
       <h1 class="mt-3 text-3xl font-semibold">{{ t("not_found") }}</h1>
       <p class="mt-3 text-gray_dark">{{ t("not_found_description") }}</p>
-      <RouterLink to="/recipes" class="mt-6 inline-flex rounded-full bg-gold px-5 py-3 font-semibold">{{ t("back_to_recipes") }}</RouterLink>
+      <RouterLink :to="lp('/recipes')" class="mt-6 inline-flex rounded-full bg-gold px-5 py-3 font-semibold">{{ t("back_to_recipes") }}</RouterLink>
     </section>
 
     <div
@@ -277,7 +308,13 @@ en:
   author: Recipe by
   not_found: Recipe not found
   not_found_description: This recipe may have moved. Browse the full recipe collection to find something to bake.
-  meta_description: Complete ingredients and step-by-step instructions.
+  related_recipes: You might also like
+  calculator_title_pizza: Scale the dough to your pizza
+  calculator_text_pizza: Choose the number of dough balls and their weight, and the pizza calculator works out flour, water, salt and yeast.
+  calculator_link_pizza: Open the pizza calculator
+  calculator_title_hydration: Adjust the hydration
+  calculator_text_hydration: Want a softer or firmer crumb? The hydration calculator works out flour, water, starter and salt for any loaf size.
+  calculator_link_hydration: Open the hydration calculator
 pl:
   back_to_recipes: Wszystkie przepisy
   total_time: Łączny czas
@@ -296,5 +333,11 @@ pl:
   author: Przepis
   not_found: Nie znaleziono przepisu
   not_found_description: Ten przepis mógł zostać przeniesiony. Zobacz wszystkie przepisy i wybierz coś do upieczenia.
-  meta_description: Kompletna lista składników i instrukcja krok po kroku.
+  related_recipes: Może Ci się spodobać
+  calculator_title_pizza: Dopasuj ciasto do swojej pizzy
+  calculator_text_pizza: Wybierz liczbę i wagę kulek, a kalkulator pizzy obliczy ilość mąki, wody, soli i drożdży.
+  calculator_link_pizza: Otwórz kalkulator pizzy
+  calculator_title_hydration: Dopasuj hydratację
+  calculator_text_hydration: Chcesz bardziej wilgotny lub zwarty miękisz? Kalkulator hydratacji obliczy mąkę, wodę, zakwas i sól dla dowolnej wielkości bochenka.
+  calculator_link_hydration: Otwórz kalkulator hydratacji
 </i18n>

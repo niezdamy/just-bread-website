@@ -40,6 +40,16 @@ describe("document language", () => {
 });
 
 describe("analytics consent", () => {
+  it("keeps the banner out of the page heading outline", () => {
+    const wrapper = mountApp();
+    const consent = wrapper.get('[role="region"]');
+
+    expect(consent.find("h1, h2, h3").exists()).toBe(false);
+    expect(wrapper.get(`#${consent.attributes("aria-labelledby")}`).text()).toBe("Ty decydujesz o danych");
+    expect(consent.get(".consent-privacy").attributes("href")).toBe("/privacy");
+    expect(mountApp("en").get(".consent-privacy").attributes("href")).toBe("/en/privacy");
+  });
+
   it("offers clear consent choices and stores a decline", async () => {
     const wrapper = mountApp();
     const consent = wrapper.get('[role="region"][aria-describedby="analytics-consent-description"]');
