@@ -52,3 +52,9 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check images on the live site
+        run: |
+          # Give the Pages CDN a moment to serve the new deploy before checking it.
+          sleep 30
+          npm run check:images -- --url "${{ steps.deployment.outputs.page_url }}"
