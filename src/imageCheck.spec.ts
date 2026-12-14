@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error -- plain ESM script shared with the CI image check, no type declarations
-import { checkPageImages, collectImageUrls, detectImageType, imageProblem } from "../scripts/imageCheck.mjs";
+import {
+  assetProblem,
+  checkPageImages,
+  collectAssetUrls,
+  collectImageUrls,
+  detectImageType,
+  imageProblem,
+} from "../scripts/imageCheck.mjs";
 
 const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]);
 const avif = new Uint8Array([0, 0, 0, 0x1c, ...new TextEncoder().encode("ftypavif"), 0, 0]);
@@ -25,6 +31,25 @@ describe("image check", () => {
     ]);
   });
 
+  it("collects the scripts and stylesheets a page needs to render", () => {
+    const urls = collectAssetUrls(`
+      <link rel="stylesheet" href="/assets/app.css">
+      <link rel="modulepreload" crossorigin href="/assets/chunk.js">
+      <link rel="canonical" href="https://justbread.app/recipes">
+      <script type="module" crossorigin src="/assets/app.js"></script>
+      <script type="application/ld+json">{}</script>`);
+
+    expect(urls.sort()).toEqual(["/assets/app.css", "/assets/app.js", "/assets/chunk.js"]);
+  });
+
+  it("rejects an empty 200 response and content that differs from the build", () => {
+    const built = new TextEncoder().encode("console.log(1)");
+
+    expect(assetProblem({ status: 200, bytes: built, expected: built })).toBeUndefined();
+    expect(assetProblem({ status: 200, bytes: new Uint8Array() })).toBe("empty response (HTTP 200 with no content)");
+    expect(assetProblem({ status: 200, bytes: built.subarray(0, 5), expected: built })).toMatch(/differs from the build/);
+  });
+
   it("recognises images by their bytes, not their names", () => {
     expect(detectImageType(jpeg)).toBe("jpg");
     expect(detectImageType(avif)).toBe("avif");
@@ -36,9 +61,30 @@ describe("image check", () => {
 
     expect(imageProblem({ url, status: 200, contentType: "image/jpeg", bytes: jpeg })).toBeUndefined();
     expect(imageProblem({ url, status: 404, bytes: new Uint8Array() })).toBe("HTTP 404");
+    expect(imageProblem({ url, status: 200, contentType: "image/jpeg", bytes: new Uint8Array() })).toMatch(/empty response/);
     expect(imageProblem({ url, status: 200, contentType: "text/html", bytes: html("<!DOCTYPE html>") })).toMatch(/not an image/);
     expect(imageProblem({ url, status: 200, contentType: "image/jpeg", bytes: avif })).toMatch(/file is avif/);
     expect(imageProblem({ url, status: 200, contentType: "application/octet-stream", bytes: jpeg })).toMatch(/served as/);
+  });
+
+  it("checks every variant, because the CDN caches each encoding separately", async () => {
+    const result = await checkPageImages({
+      siteUrl: "https://justbread.app",
+      pages: [{ path: "/recipes", html: '<script type="module" src="/assets/app.js"></script>' }],
+      variants: ["identity", "gzip, deflate, br"],
+      load: async (_url: string, encoding: string) => ({
+        status: 200,
+        bytes: encoding === "identity" ? new Uint8Array() : html("console.log(1)"),
+      }),
+    });
+
+    expect(result.problems).toEqual([
+      {
+        url: "https://justbread.app/assets/app.js",
+        problem: "empty response (HTTP 200 with no content) [identity]",
+        pages: ["/recipes"],
+      },
+    ]);
   });
 
   it("reports each broken image once, with the pages that use it", async () => {
